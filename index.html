@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reem  | نظام دراسة لجلالة المهندسة العطيمة ريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f6f4fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efeaf9;
+      --bg-hover: #e6def7;
+      --text-primary: #1b142b;
+      --text-secondary: #584d73;
+      --text-muted: #7f749c;
+      --accent: #6d28d9;
+      --accent-hover: #5b21b6;
+      --accent-soft: rgba(109, 40, 217, 0.1);
+      --accent-border: rgba(109, 40, 217, 0.22);
+      --border: #e4dcf5;
+      --border-strong: #cfc2eb;
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --shadow-sm: 0 2px 8px rgba(45, 18, 95, 0.04);
+      --shadow-md: 0 10px 28px rgba(45, 18, 95, 0.07);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #110d1d;
+      --bg-surface: #19132b;
+      --bg-subtle: #231b3d;
+      --bg-hover: #2d234d;
+      --text-primary: #f4f0ff;
+      --text-secondary: #b9add9;
+      --text-muted: #887aa8;
+      --accent: #9f67ff;
+      --accent-hover: #8b4cf7;
+      --accent-soft: rgba(159, 103, 255, 0.14);
+      --accent-border: rgba(159, 103, 255, 0.28);
+      --border: #2b2149;
+      --border-strong: #3d2f66;
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    code, pre, textarea.mono, .mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 22px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 18px var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .greeting-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .greeting-sub {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger-bg);
+      background: var(--danger-bg);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .nav-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px var(--accent-soft);
+    }
+
+    /* Grid & Cards */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .bento-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .bento-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Courses */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .course-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .course-code {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .course-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .course-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-box {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .check-item input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .mini-add {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .mini-add input {
+      padding: 5px 8px;
+      font-size: 0.78rem;
+    }
+
+    /* Countdowns */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .countdown-item {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .countdown-timer {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Tasks & Kanban */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .prio-urgent { background: var(--danger-bg); color: var(--danger); }
+    .prio-important { background: var(--warning-bg); color: var(--warning); }
+    .prio-normal { background: var(--accent-soft); color: var(--accent); }
+
+    .task-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .kanban-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kanban-col {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 220px;
+    }
+
+    .kanban-col-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .kanban-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Pomodoro & Scratchpad */
+    .pomodoro-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .timer-display {
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 10px 0 14px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .silence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* Chart & GPA */
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .strategy-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .strategy-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+    }
+
+    .strategy-item strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .signature {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+
+    .icon-btn:hover {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark">R</div>
+        <div>
+          <h1 class="greeting-title" id="greetingTitle">أهلاً بكِ يا باشمهندسة ريم</h1>
+          <p class="greeting-sub" id="greetingSub">كل دا عشان تقري يا سيادة البشمهندسة اقرييييي</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="save-pill" id="saveIndicator">
+          <span class="save-dot"></span>
+          <span id="saveText">محفوظ تلقائياً</span>
+        </span>
+        <button class="btn btn-sm" id="langToggle" type="button">English</button>
+        <button class="btn btn-sm" id="themeToggle" type="button">🌙 ليلي</button>
+        <button class="btn btn-sm" id="exportBtn" type="button">⬇ تصدير JSON</button>
+        <button class="btn btn-sm" id="importBtn" type="button">⬆ استيراد JSON</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+        <button class="btn btn-sm btn-danger" id="clearAllBtn" type="button">🗑 تفريغ الكل</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar" role="tablist">
+      <button class="nav-tab active" data-tab="overview" id="tabOverview">نظرة عامة والعدّادات</button>
+      <button class="nav-tab" data-tab="courses" id="tabCourses">المساقات الدراسية</button>
+      <button class="nav-tab" data-tab="tasks" id="tabTasks">المهام والكانبان</button>
+      <button class="nav-tab" data-tab="focus" id="tabFocus">التركيز والمفكرة</button>
+      <button class="nav-tab" data-tab="analytics" id="tabAnalytics">الإحصائيات والمعدل والدعم</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & COUNTDOWNS -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label" id="kpiCoursesLabel">إجمالي المساقات</div>
+          <div class="kpi-value mono-num" id="kpiCourses">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label" id="kpiProgressLabel">متوسط إنجاز المواد</div>
+          <div class="kpi-value mono-num" id="kpiProgress">0%</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label" id="kpiTasksLabel">المهام المنجزة</div>
+          <div class="kpi-value mono-num" id="kpiTasks">0 / 0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label" id="kpiHoursLabel">ساعات التركيز المسجلة</div>
+          <div class="kpi-value mono-num" id="kpiHours">0.0h</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <h2 class="card-title" id="countdownHeading">⏳ عدّادات تنازلية للامتحانات والتسليمات</h2>
+        </div>
+        <form id="countdownForm" class="form-grid">
+          <div class="field">
+            <label id="cdTitleLabel">عنوان الامتحان أو التسليم</label>
+            <input type="text" class="input" id="cdTitle" required />
+          </div>
+          <div class="field">
+            <label id="cdCourseLabel">المساق (اختياري)</label>
+            <select class="select" id="cdCourse"></select>
+          </div>
+          <div class="field">
+            <label id="cdDateLabel">التاريخ والوقت</label>
+            <input type="datetime-local" class="input" id="cdDate" required />
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" id="cdAddBtn">+ إضافة عدّاد</button>
+          </div>
+        </form>
+        <div class="countdown-grid" id="countdownList"></div>
+      </div>
+
+      <div class="bento-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="quickCoursesTitle">تقدم المساقات</h3>
+          </div>
+          <div id="overviewCoursesList"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="quickTasksTitle">أولويات المهام العاجلة والمهمة</h3>
+          </div>
+          <div id="overviewTasksList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COURSES -->
+    <section class="tab-panel" id="panel-courses">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <h2 class="card-title" id="addCourseTitle">➕ إضافة مساق جامعي جديد</h2>
+        </div>
+        <form id="courseForm">
+          <div class="form-grid">
+            <div class="field">
+              <label id="cCodeLabel">رمز المساق</label>
+              <input type="text" class="input" id="cCode" placeholder="EENG 401" required />
+            </div>
+            <div class="field">
+              <label id="cNameLabel">اسم المساق</label>
+              <input type="text" class="input" id="cName" required />
+            </div>
+            <div class="field">
+              <label id="cCreditsLabel">الساعات المعتمدة</label>
+              <input type="number" class="input" id="cCredits" min="1" max="12" value="3" required />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="cLecCountLabel">عدد المحاضرات</label>
+              <input type="number" class="input" id="cLecCount" min="0" max="60" value="0" />
+            </div>
+            <div class="field">
+              <label id="cLabCountLabel">عدد اللابات</label>
+              <input type="number" class="input" id="cLabCount" min="0" max="40" value="0" />
+            </div>
+            <div class="field">
+              <label id="cProjCountLabel">عدد المشاريع / التسليمات</label>
+              <input type="number" class="input" id="cProjCount" min="0" max="30" value="0" />
+            </div>
+            <div class="field">
+              <label id="cExamCountLabel">عدد النماذج والامتحانات</label>
+              <input type="number" class="input" id="cExamCount" min="0" max="30" value="0" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="courseSubmitBtn">حفظ المساق وإنشاء قوائم الإنجاز</button>
+        </form>
+      </div>
+
+      <div class="courses-grid" id="coursesContainer"></div>
+    </section>
+
+    <!-- TAB 3: TASKS & KANBAN -->
+    <section class="tab-panel" id="panel-tasks">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <h2 class="card-title" id="addTaskTitle">✅ إضافة مهمة جديدة</h2>
+        </div>
+        <form id="taskForm" class="form-grid">
+          <div class="field">
+            <label id="tTitleLabel">عنوان المهمة</label>
+            <input type="text" class="input" id="tTitle" required />
+          </div>
+          <div class="field">
+            <label id="tCourseLabel">المساق المرتبط</label>
+            <select class="select" id="tCourse"></select>
+          </div>
+          <div class="field">
+            <label id="tPrioLabel">الأولوية</label>
+            <select class="select" id="tPrio">
+              <option value="urgent" id="optUrgent">عاجل</option>
+              <option value="important" id="optImportant" selected>مهم</option>
+              <option value="normal" id="optNormal">عادي</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="tDueLabel">تاريخ الاستحقاق</label>
+            <input type="date" class="input" id="tDue" />
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" id="tAddBtn">+ إضافة مهمة</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bento-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="prioListTitle">قائمة المهام حسب الأولوية</h3>
+            <select class="select" id="prioFilter" style="width: auto;">
+              <option value="all" id="filterAll">الكل</option>
+              <option value="urgent" id="filterUrgent">عاجل</option>
+              <option value="important" id="filterImportant">مهم</option>
+              <option value="normal" id="filterNormal">عادي</option>
+            </select>
+          </div>
+          <div id="priorityTasksList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="kanbanHeading">لوحة كانبان (Kanban)</h3>
+          </div>
+          <div class="kanban-board" id="kanbanBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FOCUS & SCRATCHPAD -->
+    <section class="tab-panel" id="panel-focus">
+      <div class="bento-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="pomoTitle">⏱ مؤقت بومودورو للتركيز</h2>
+          </div>
+
+          <div class="pomodoro-box">
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" data-mins="60" id="modeFocus">تركيز (60د)</button>
+              <button type="button" class="mode-btn" data-mins="5" id="modeShort">راحة قصيرة (5 د)</button>
+              <button type="button" class="mode-btn" data-mins="15" id="modeLong">راحة طويلة (15 د)</button>
+            </div>
+
+            <div>
+              <span class="silence-badge" id="silenceBadge">🔇 صمت تام — وضع عزل المشتتات</span>
+            </div>
+
+            <div class="field" style="max-width: 320px; margin: 0 auto 10px;">
+              <label id="focusCourseLabel">ربط الجلسة بمساق لتسجيل الساعات</label>
+              <select class="select" id="focusCourseSelect"></select>
+            </div>
+
+            <div class="timer-display mono-num" id="timerDisplay">01:00:00</div>
+
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="startTimerBtn">▶ بدء</button>
+              <button type="button" class="btn" id="pauseTimerBtn">⏸ إيقاف مؤقت</button>
+              <button type="button" class="btn" id="resetTimerBtn">↺ إعادة ضبط</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="scratchTitle">📝 مفكرة سريعة (Scratchpad)</h2>
+            <button type="button" class="btn btn-sm" id="clearScratchBtn">مسح المفكرة</button>
+          </div>
+          <p class="greeting-sub" id="scratchDesc" style="margin-bottom: 10px;">
+            اكتبي ملاحظاتكِ، خطوات الحل، أو مقاطع الكود أثناء الدراسة بدون مغادرة الصفحة (تُحفظ تلقائياً).
+          </p>
+          <textarea class="textarea mono" id="scratchpadInput" rows="12" placeholder="// notes, equations, code snippets..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ANALYTICS, GPA & SUPPORT -->
+    <section class="tab-panel" id="panel-analytics">
+      <div class="bento-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="hoursChartTitle">📊 توزيع ساعات التركيز حسب المساق</h2>
+          </div>
+          <div id="hoursChartContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="gpaTitle">🎓 حاسبة المعدل الفصلي / التراكمي</h2>
+          </div>
+          <form id="gpaForm" class="form-grid">
+            <div class="field">
+              <label id="gpaSubLabel">اسم المساق</label>
+              <input type="text" class="input" id="gpaSubName" required />
+            </div>
+            <div class="field">
+              <label id="gpaCrLabel">الساعات</label>
+              <input type="number" class="input" id="gpaCredits" min="1" max="12" value="3" required />
+            </div>
+            <div class="field">
+              <label id="gpaMarkLabel">العلامة (من 100)</label>
+              <input type="number" class="input" id="gpaMark" min="0" max="100" step="0.5" required />
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <button type="submit" class="btn btn-primary" id="gpaAddBtn">+ إضافة</button>
+            </div>
+          </form>
+
+          <div id="gpaRows" style="margin-bottom: 14px;"></div>
+
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+            <div>
+              <span class="greeting-sub" id="gpa100Label">المعدل (100%): </span>
+              <strong class="mono-num" id="gpa100Val" style="color: var(--accent); font-size: 1.15rem;">0.00%</strong>
+            </div>
+            <div>
+              <span class="greeting-sub" id="gpa4Label">المعدل (4.0): </span>
+              <strong class="mono-num" id="gpa4Val" style="color: var(--accent); font-size: 1.15rem;">0.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="supportTitle">🧠 الدعم الأكاديمي واستراتيجيات المذاكرة الهندسية</h2>
+        </div>
+        <div id="smartAlertBox" style="margin-bottom: 14px;"></div>
+        <div class="strategy-list" id="strategyList"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="signature">eng.Reem Bassam Nassar</div>
+      <div id="footerNote">نظام إدارة أكاديمية وهندسية — جميع البيانات محفوظة محلياً على جهازكِ</div>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'reem_engineering_workspace_v1';
+
+    const defaultState = {
+      lang: 'ar',
+      theme: 'light',
+      courses: [],
+      tasks: [],
+      countdowns: [],
+      sessions: [],
+      gpaItems: [],
+      scratchpad: ''
+    };
+
+    let state = loadState();
+    let timerSeconds = 60 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+    let currentFocusMinutes = 60;
+
+    const i18n = {
+      ar: {
+        pageTitle: 'Reem Workspace | نظام الإدارة الأكاديمية والهندسية',
+        greetingTitle: 'أهلاً بكِ يا باشمهندسة ريم',
+        greetingSub: 'كل داا عشان تقري يا جلالة المهندسة اقريييي',
+        saved: 'محفوظ تلقائياً',
+        langBtn: 'English',
+        themeDark: '🌙 ليلي',
+        themeLight: '☀️ نهاري',
+        exportBtn: '⬇ تصدير JSON',
+        importBtn: '⬆ استيراد JSON',
+        clearAllBtn: '🗑 تفريغ الكل',
+        tabOverview: 'نظرة عامة والعدّادات',
+        tabCourses: 'المساقات الدراسية',
+        tabTasks: 'المهام والكانبان',
+        tabFocus: 'التركيز والمفكرة',
+        tabAnalytics: 'الإحصائيات والمعدل والدعم',
+        kpiCoursesLabel: 'إجمالي المساقات',
+        kpiProgressLabel: 'متوسط إنجاز المواد',
+        kpiTasksLabel: 'المهام المنجزة',
+        kpiHoursLabel: 'ساعات التركيز المسجلة',
+        countdownHeading: '⏳ عدّادات تنازلية للامتحانات والتسليمات',
+        cdTitleLabel: 'عنوان الامتحان أو التسليم',
+        cdCourseLabel: 'المساق (اختياري)',
+        cdDateLabel: 'التاريخ والوقت',
+        cdAddBtn: '+ إضافة عدّاد',
+        quickCoursesTitle: 'تقدم المساقات',
+        quickTasksTitle: 'أولويات المهام العاجلة والمهمة',
+        addCourseTitle: '➕ إضافة مساق جامعي جديد',
+        cCodeLabel: 'رمز المساق',
+        cNameLabel: 'اسم المساق',
+        cCreditsLabel: 'الساعات المعتمدة',
+        cLecCountLabel: 'عدد المحاضرات',
+        cLabCountLabel: 'عدد اللابات',
+        cProjCountLabel: 'عدد المشاريع / التسليمات',
+        cExamCountLabel: 'عدد النماذج والامتحانات',
+        courseSubmitBtn: 'حفظ المساق وإنشاء قوائم الإنجاز',
+        addTaskTitle: '✅ إضافة مهمة جديدة',
+        tTitleLabel: 'عنوان المهمة',
+        tCourseLabel: 'المساق المرتبط',
+        tPrioLabel: 'الأولوية',
+        tDueLabel: 'تاريخ الاستحقاق',
+        tAddBtn: '+ إضافة مهمة',
+        prioUrgent: 'عاجل',
+        prioImportant: 'مهم',
+        prioNormal: 'عادي',
+        filterAll: 'الكل',
+        prioListTitle: 'قائمة المهام حسب الأولوية',
+        kanbanHeading: 'لوحة كانبان (Kanban)',
+        colTodo: 'قيد الانتظار',
+        colDoing: 'قيد التنفيذ',
+        colDone: 'مكتمل',
+        pomoTitle: '⏱ مؤقت بومودورو للتركيز',
+        modeFocus: 'تركيز (60 د)',
+        modeShort: 'راحة قصيرة (5 د)',
+        modeLong: 'راحة طويلة (15 د)',
+        silenceBadge: '🔇 صمت تام — وضع عزل المشتتات',
+        focusCourseLabel: 'ربط الجلسة بمساق لتسجيل الساعات',
+        startBtn: '▶ بدء',
+        pauseBtn: '⏸ إيقاف مؤقت',
+        resetBtn: '↺ إعادة ضبط',
+        scratchTitle: '📝 مفكرة سريعة (Scratchpad)',
+        scratchDesc: 'اكتبي ملاحظاتكِ، خطوات الحل، أو مقاطع الكود أثناء الدراسة بدون مغادرة الصفحة (تُحفظ تلقائياً).',
+        clearScratchBtn: 'مسح المفكرة',
+        hoursChartTitle: '📊 توزيع ساعات التركيز حسب المساق',
+        gpaTitle: '🎓 حاسبة المعدل الفصلي / التراكمي',
+        gpaSubLabel: 'اسم المساق',
+        gpaCrLabel: 'الساعات',
+        gpaMarkLabel: 'العلامة (من 100)',
+        gpaAddBtn: '+ إضافة',
+        gpa100Label: 'المعدل (100%): ',
+        gpa4Label: 'المعدل (4.0): ',
+        supportTitle: '🧠 الدعم الأكاديمي واستراتيجيات المذاكرة الهندسية',
+        footerNote: 'نظام إدارة أكاديمية وهندسية — جميع البيانات محفوظة محلياً على جهازكِ',
+        secLectures: 'المحاضرات',
+        secLabs: 'اللابات',
+        secProjects: 'المشاريع',
+        secExams: 'النماذج',
+        addItemPlaceholder: 'بند جديد...',
+        noCourseOption: 'بدون مساق محدد',
+        emptyMsg: 'لا توجد بيانات مضافة بعد — ابدئي بإضافة أول عنصر.',
+        creditsWord: 'ساعات معتمدة',
+        deleteBtn: 'حذف',
+        days: 'ي',
+        hours: 'س',
+        mins: 'د',
+        secs: 'ث',
+        expired: 'حان الموعد',
+        pomoDone: 'أحسنتِ يا باشمهندسة ريم! انتهت جلسة التركيز وتم تسجيل الوقت.',
+        confirmClearAll: 'هل أنتِ متأكدة من مسح جميع بياناتكِ والبدء من الصفر؟',
+        strategies: [
+          {
+            title: 'الاسترجاع النشط (Active Recall) للمواد الهندسية',
+            body: 'بعد قراءة محاضرة أو حل مثال، أغلقي المصدر وحاولي كتابة المعادلات، الخطوات، أو بنية الكود من الذاكرة قبل التحقق.'
+          },
+          {
+            title: 'التكرار المتباعد (Spaced Repetition) للنماذج والامتحانات',
+            body: 'راجعي المسائل التي أخطأتِ فيها بعد 24 ساعة، ثم 3 أيام، ثم أسبوع لتثبيت الفهم العميق وتقليل النسيان.'
+          },
+          {
+            title: 'فصل قراءة النظرية عن التنفيذ العملي واللابات',
+            body: 'خصّصي جلسات بومودورو صامتة للتطبيق العملي، التجارب، وحل النماذج السابقة لقياس جاهزيتكِ الفعلية.'
+          }
+        ]
+      },
+      en: {
+        pageTitle: 'Reem  | Engineering OS',
+        greetingTitle: 'Welcome, Eng. Reem',
+        greetingSub: 'I’m not a human I’m an engineer.',
+        saved: 'Auto-saved',
+        langBtn: 'العربية',
+        themeDark: '🌙 Dark',
+        themeLight: '☀️ Light',
+        exportBtn: '⬇ Export JSON',
+        importBtn: '⬆ Import JSON',
+        clearAllBtn: '🗑 Clear All',
+        tabOverview: 'Overview & Countdowns',
+        tabCourses: 'Courses',
+        tabTasks: 'Tasks & Kanban',
+        tabFocus: 'Focus & Scratchpad',
+        tabAnalytics: 'Analytics, GPA & Support',
+        kpiCoursesLabel: 'Total Courses',
+        kpiProgressLabel: 'Average Course Progress',
+        kpiTasksLabel: 'Completed Tasks',
+        kpiHoursLabel: 'Logged Focus Hours',
+        countdownHeading: '⏳ Exam & Deadline Countdowns',
+        cdTitleLabel: 'Exam or Deadline Title',
+        cdCourseLabel: 'Course (Optional)',
+        cdDateLabel: 'Date & Time',
+        cdAddBtn: '+ Add Countdown',
+        quickCoursesTitle: 'Course Progress',
+        quickTasksTitle: 'Urgent & Important Priorities',
+        addCourseTitle: '➕ Add New University Course',
+        cCodeLabel: 'Course Code',
+        cNameLabel: 'Course Name',
+        cCreditsLabel: 'Credit Hours',
+        cLecCountLabel: 'Lectures Count',
+        cLabCountLabel: 'Labs Count',
+        cProjCountLabel: 'Projects / Assignments',
+        cExamCountLabel: 'Past Papers & Exams',
+        courseSubmitBtn: 'Save Course & Build Checklists',
+        addTaskTitle: '✅ Add New Task',
+        tTitleLabel: 'Task Title',
+        tCourseLabel: 'Linked Course',
+        tPrioLabel: 'Priority',
+        tDueLabel: 'Due Date',
+        tAddBtn: '+ Add Task',
+        prioUrgent: 'Urgent',
+        prioImportant: 'Important',
+        prioNormal: 'Normal',
+        filterAll: 'All',
+        prioListTitle: 'Tasks by Priority',
+        kanbanHeading: 'Kanban Board',
+        colTodo: 'To Do',
+        colDoing: 'In Progress',
+        colDone: 'Done',
+        pomoTitle: '⏱ Silent Pomodoro Focus Timer',
+        modeFocus: 'Focus (60m)',
+        modeShort: 'Short Break (5m)',
+        modeLong: 'Long Break (15m)',
+        silenceBadge: '🔇 Complete Silence — Distraction-Free Mode',
+        focusCourseLabel: 'Link session to a course to log hours',
+        startBtn: '▶ Start',
+        pauseBtn: '⏸ Pause',
+        resetBtn: '↺ Reset',
+        scratchTitle: '📝 Quick Scratchpad',
+        scratchDesc: 'Jot down notes, derivations, or code snippets during study sessions without leaving the page (auto-saved).',
+        clearScratchBtn: 'Clear Pad',
+        hoursChartTitle: '📊 Focus Hours by Course',
+        gpaTitle: '🎓 GPA Calculator (100% & 4.0)',
+        gpaSubLabel: 'Course Name',
+        gpaCrLabel: 'Credits',
+        gpaMarkLabel: 'Score (out of 100)',
+        gpaAddBtn: '+ Add',
+        gpa100Label: 'Percentage GPA: ',
+        gpa4Label: '4.0 Scale GPA: ',
+        supportTitle: '🧠 Academic Support & Engineering Study Strategies',
+        footerNote: 'Engineering & Academic Management System — All data stored locally in your browser',
+        secLectures: 'Lectures',
+        secLabs: 'Labs',
+        secProjects: 'Projects',
+        secExams: 'Past Papers',
+        addItemPlaceholder: 'New item...',
+        noCourseOption: 'No specific course',
+        emptyMsg: 'No items yet — add your first entry to get started.',
+        creditsWord: 'credits',
+        deleteBtn: 'Delete',
+        days: 'd',
+        hours: 'h',
+        mins: 'm',
+        secs: 's',
+        expired: 'Due now',
+        pomoDone: 'Great work, Eng. Reem! Focus session completed and time logged.',
+        confirmClearAll: 'Are you sure you want to delete all data and start fresh from zero?',
+        strategies: [
+          {
+            title: 'Active Recall for Engineering Subjects',
+            body: 'After studying a lecture or worked example, close your notes and reconstruct formulas, steps, or code structure from memory before checking.'
+          },
+          {
+            title: 'Spaced Repetition for Past Papers & Problem Sets',
+            body: 'Revisit missed problems after 24 hours, 3 days, and 7 days to build durable retention rather than short-term cramming.'
+          },
+          {
+            title: 'Separate Theory Reading from Practical Execution',
+            body: 'Use silent Pomodoro blocks for hands-on problem solving, lab work, and timed past exams to verify real readiness.'
+          }
+        ]
+      }
+    };
+
+    function t(key) {
+      return i18n[state.lang][key] ?? key;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          courses: Array.isArray(parsed.courses) ? parsed.courses : [],
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          countdowns: Array.isArray(parsed.countdowns) ? parsed.countdowns : [],
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          gpaItems: Array.isArray(parsed.gpaItems) ? parsed.gpaItems : [],
+          scratchpad: typeof parsed.scratchpad === 'string' ? parsed.scratchpad : ''
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const el = document.getElementById('saveText');
+      if (el) {
+        el.textContent = t('saved');
+      }
+    }
+
+    function applyDirectionAndTheme() {
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      html.setAttribute('data-theme', state.theme);
+      document.title = t('pageTitle');
+    }
+
+    function getCourseProgress(course) {
+      const sections = ['lectures', 'labs', 'projects', 'exams'];
+      let total = 0;
+      let done = 0;
+      for (const sec of sections) {
+        const list = course[sec] || [];
+        total += list.length;
+        done += list.filter(item => item.done).length;
+      }
+      return total === 0 ? 0 : Math.round((done / total) * 100);
+    }
+
+    function getCourseNameById(id) {
+      const found = state.courses.find(c => c.id === id);
+      return found ? `${found.code} - ${found.name}` : '';
+    }
+
+    function renderStaticTexts() {
+      applyDirectionAndTheme();
+      const map = {
+        greetingTitle: 'greetingTitle',
+        greetingSub: 'greetingSub',
+        saveText: 'saved',
+        langToggle: 'langBtn',
+        exportBtn: 'exportBtn',
+        importBtn: 'importBtn',
+        clearAllBtn: 'clearAllBtn',
+        tabOverview: 'tabOverview',
+        tabCourses: 'tabCourses',
+        tabTasks: 'tabTasks',
+        tabFocus: 'tabFocus',
+        tabAnalytics: 'tabAnalytics',
+        kpiCoursesLabel: 'kpiCoursesLabel',
+        kpiProgressLabel: 'kpiProgressLabel',
+        kpiTasksLabel: 'kpiTasksLabel',
+        kpiHoursLabel: 'kpiHoursLabel',
+        countdownHeading: 'countdownHeading',
+        cdTitleLabel: 'cdTitleLabel',
+        cdCourseLabel: 'cdCourseLabel',
+        cdDateLabel: 'cdDateLabel',
+        cdAddBtn: 'cdAddBtn',
+        quickCoursesTitle: 'quickCoursesTitle',
+        quickTasksTitle: 'quickTasksTitle',
+        addCourseTitle: 'addCourseTitle',
+        cCodeLabel: 'cCodeLabel',
+        cNameLabel: 'cNameLabel',
+        cCreditsLabel: 'cCreditsLabel',
+        cLecCountLabel: 'cLecCountLabel',
+        cLabCountLabel: 'cLabCountLabel',
+        cProjCountLabel: 'cProjCountLabel',
+        cExamCountLabel: 'cExamCountLabel',
+        courseSubmitBtn: 'courseSubmitBtn',
+        addTaskTitle: 'addTaskTitle',
+        tTitleLabel: 'tTitleLabel',
+        tCourseLabel: 'tCourseLabel',
+        tPrioLabel: 'tPrioLabel',
+        tDueLabel: 'tDueLabel',
+        tAddBtn: 'tAddBtn',
+        optUrgent: 'prioUrgent',
+        optImportant: 'prioImportant',
+        optNormal: 'prioNormal',
+        filterAll: 'filterAll',
+        filterUrgent: 'prioUrgent',
+        filterImportant: 'prioImportant',
+        filterNormal: 'prioNormal',
+        prioListTitle: 'prioListTitle',
+        kanbanHeading: 'kanbanHeading',
+        pomoTitle: 'pomoTitle',
+        modeFocus: 'modeFocus',
+        modeShort: 'modeShort',
+        modeLong: 'modeLong',
+        silenceBadge: 'silenceBadge',
+        focusCourseLabel: 'focusCourseLabel',
+        startTimerBtn: 'startBtn',
+        pauseTimerBtn: 'pauseBtn',
+        resetTimerBtn: 'resetBtn',
+        scratchTitle: 'scratchTitle',
+        scratchDesc: 'scratchDesc',
+        clearScratchBtn: 'clearScratchBtn',
+        hoursChartTitle: 'hoursChartTitle',
+        gpaTitle: 'gpaTitle',
+        gpaSubLabel: 'gpaSubLabel',
+        gpaCrLabel: 'gpaCrLabel',
+        gpaMarkLabel: 'gpaMarkLabel',
+        gpaAddBtn: 'gpaAddBtn',
+        gpa100Label: 'gpa100Label',
+        gpa4Label: 'gpa4Label',
+        supportTitle: 'supportTitle',
+        footerNote: 'footerNote'
+      };
+
+      for (const [domId, key] of Object.entries(map)) {
+        const el = document.getElementById(domId);
+        if (el) el.textContent = t(key);
+      }
+
+      document.getElementById('themeToggle').textContent =
+        state.theme === 'dark' ? t('themeLight') : t('themeDark');
+    }
+
+    function populateCourseSelects() {
+      const selects = ['cdCourse', 'tCourse', 'focusCourseSelect'];
+      for (const id of selects) {
+        const sel = document.getElementById(id);
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">${t('noCourseOption')}</option>` +
+          state.courses.map(c => `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.name)}</option>`).join('');
+        if (state.courses.some(c => c.id === prev)) {
+          sel.value = prev;
+        }
+      }
+    }
+
+    function renderAll() {
+      renderStaticTexts();
+      populateCourseSelects();
+      renderKPIs();
+      renderCountdowns();
+      renderCourses();
+      renderTasksAndKanban();
+      renderAnalytics();
+      document.getElementById('scratchpadInput').value = state.scratchpad || '';
+      updateTimerDisplay();
+    }
+
+    function renderKPIs() {
+      document.getElementById('kpiCourses').textContent = state.courses.length;
+
+      const avgProg = state.courses.length
+        ? Math.round(state.courses.reduce((acc, c) => acc + getCourseProgress(c), 0) / state.courses.length)
+        : 0;
+      document.getElementById('kpiProgress').textContent = `${avgProg}%`;
+
+      const doneTasks = state.tasks.filter(x => x.status === 'done').length;
+      document.getElementById('kpiTasks').textContent = `${doneTasks} / ${state.tasks.length}`;
+
+      const totalMins = state.sessions.reduce((acc, s) => acc + (s.minutes || 0), 0);
+      document.getElementById('kpiHours').textContent = `${(totalMins / 60).toFixed(1)}h`;
+    }
+
+    function renderCountdowns() {
+      const container = document.getElementById('countdownList');
+      if (!state.countdowns.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${t('emptyMsg')}</div>`;
+        return;
+      }
+
+      const now = Date.now();
+      container.innerHTML = state.countdowns.map(cd => {
+        const diff = new Date(cd.date).getTime() - now;
+        let timerText = t('expired');
+        if (diff > 0) {
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          timerText = `${d}${t('days')} : ${h}${t('hours')} : ${m}${t('mins')} : ${s}${t('secs')}`;
+        }
+        const courseLabel = getCourseNameById(cd.courseId);
+        return `
+          <div class="countdown-item">
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+              <strong>${escapeHtml(cd.title)}</strong>
+              <button class="icon-btn" onclick="deleteCountdown('${cd.id}')" title="${t('deleteBtn')}">✕</button>
+            </div>
+            ${courseLabel ? `<span class="course-meta">${escapeHtml(courseLabel)}</span>` : ''}
+            <div class="countdown-timer mono-num">${timerText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCourses() {
+      const container = document.getElementById('coursesContainer');
+      const overviewList = document.getElementById('overviewCoursesList');
+
+      if (!state.courses.length) {
+        const empty = `<div class="empty-state">${t('emptyMsg')}</div>`;
+        container.innerHTML = empty;
+        overviewList.innerHTML = empty;
+        return;
+      }
+
+      overviewList.innerHTML = state.courses.map(c => {
+        const pct = getCourseProgress(c);
+        return `
+          <div style="margin-bottom: 14px;">
+            <div class="bar-label-line">
+              <span>${escapeHtml(c.code)} — ${escapeHtml(c.name)}</span>
+              <span class="mono-num">${pct}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      const secMeta = [
+        { key: 'lectures', label: t('secLectures') },
+        { key: 'labs', label: t('secLabs') },
+        { key: 'projects', label: t('secProjects') },
+        { key: 'exams', label: t('secExams') }
+      ];
+
+      container.innerHTML = state.courses.map(c => {
+        const pct = getCourseProgress(c);
+        return `
+          <article class="course-card">
+            <div class="course-top">
+              <div>
+                <span class="course-code">${escapeHtml(c.code)}</span>
+                <h3 class="course-name">${escapeHtml(c.name)}</h3>
+                <div class="course-meta">${c.credits} ${t('creditsWord')} • <span class="mono-num">${pct}%</span></div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="deleteCourse('${c.id}')">${t('deleteBtn')}</button>
+            </div>
+
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+            <div class="sections-grid">
+              ${secMeta.map(sec => {
+                const items = c[sec.key] || [];
+                const doneCount = items.filter(i => i.done).length;
+                return `
+                  <div class="section-box">
+                    <div class="section-head">
+                      <span>${sec.label}</span>
+                      <span class="mono-num">${doneCount}/${items.length}</span>
+                    </div>
+                    <div>
+                      ${items.map(item => `
+                        <div class="check-item">
+                          <label>
+                            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCourseItem('${c.id}', '${sec.key}', '${item.id}')" />
+                            <span class="${item.done ? 'done-text' : ''}">${escapeHtml(item.text)}</span>
+                          </label>
+                          <button class="icon-btn" onclick="deleteCourseItem('${c.id}', '${sec.key}', '${item.id}')">✕</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <div class="mini-add">
+                      <input type="text" class="input" id="add-${c.id}-${sec.key}" placeholder="${t('addItemPlaceholder')}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCourseItem('${c.id}','${sec.key}');}" />
+                      <button type="button" class="btn btn-sm btn-primary" onclick="addCourseItem('${c.id}', '${sec.key}')">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function priorityBadge(prio) {
+      const cls = prio === 'urgent' ? 'prio-urgent' : prio === 'important' ? 'prio-important' : 'prio-normal';
+      const label = prio === 'urgent' ? t('prioUrgent') : prio === 'important' ? t('prioImportant') : t('prioNormal');
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function renderTasksAndKanban() {
+      const prioFilter = document.getElementById('prioFilter').value;
+      const listEl = document.getElementById('priorityTasksList');
+      const overviewTasksEl = document.getElementById('overviewTasksList');
+      const kanbanEl = document.getElementById('kanbanBoard');
+
+      const filtered = state.tasks.filter(x => prioFilter === 'all' || x.priority === prioFilter);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">${t('emptyMsg')}</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(task => {
+          const courseLabel = getCourseNameById(task.courseId);
+          return `
+            <div class="task-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <input type="checkbox" style="accent-color:var(--accent); width:16px; height:16px; cursor:pointer;"
+                    ${task.status === 'done' ? 'checked' : ''} onchange="toggleTaskDone('${task.id}')" />
+                  <strong class="${task.status === 'done' ? 'done-text' : ''}">${escapeHtml(task.title)}</strong>
+                  ${priorityBadge(task.priority)}
+                </div>
+                <div class="course-meta" style="margin-top:4px;">
+                  ${courseLabel ? `${escapeHtml(courseLabel)} • ` : ''}
+                  ${task.dueDate ? `<span class="mono-num">${escapeHtml(task.dueDate)}</span>` : ''}
+                </div>
+              </div>
+              <button class="icon-btn" onclick="deleteTask('${task.id}')">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const urgentImportant = state.tasks.filter(x => x.status !== 'done' && (x.priority === 'urgent' || x.priority === 'important'));
+      if (!urgentImportant.length) {
+        overviewTasksEl.innerHTML = `<div class="empty-state">${t('emptyMsg')}</div>`;
+      } else {
+        overviewTasksEl.innerHTML = urgentImportant.slice(0, 6).map(task => `
+          <div class="task-row">
+            <div>
+              <strong class="${task.status === 'done' ? 'done-text' : ''}">${escapeHtml(task.title)}</strong>
+              ${task.dueDate ? `<div class="course-meta mono-num">${escapeHtml(task.dueDate)}</div>` : ''}
+            </div>
+            ${priorityBadge(task.priority)}
+          </div>
+        `).join('');
+      }
+
+      const cols = [
+        { key: 'todo', title: t('colTodo') },
+        { key: 'doing', title: t('colDoing') },
+        { key: 'done', title: t('colDone') }
+      ];
+
+      kanbanEl.innerHTML = cols.map(col => {
+        const items = state.tasks.filter(x => x.status === col.key);
+        return `
+          <div class="kanban-col">
+            <div class="kanban-col-title">
+              <span>${col.title}</span>
+              <span class="mono-num">${items.length}</span>
+            </div>
+            ${items.map(item => `
+              <div class="kanban-card">
+                <div style="display:flex; justify-content:space-between; align-items:start; gap:6px; margin-bottom:6px;">
+                  <strong style="font-size:0.88rem;">${escapeHtml(item.title)}</strong>
+                  <button class="icon-btn" onclick="deleteTask('${item.id}')">✕</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  ${priorityBadge(item.priority)}
+                  <select class="select" style="width:auto; padding:3px 6px; font-size:0.75rem;" onchange="changeTaskStatus('${item.id}', this.value)">
+                    <option value="todo" ${item.status === 'todo' ? 'selected' : ''}>${t('colTodo')}</option>
+                    <option value="doing" ${item.status === 'doing' ? 'selected' : ''}>${t('colDoing')}</option>
+                    <option value="done" ${item.status === 'done' ? 'selected' : ''}>${t('colDone')}</option>
+                  </select>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAnalytics() {
+      const chartEl = document.getElementById('hoursChartContainer');
+      const minsByCourse = {};
+      for (const s of state.sessions) {
+        const key = s.courseId || '__general__';
+        minsByCourse[key] = (minsByCourse[key] || 0) + (s.minutes || 0);
+      }
+
+      const entries = Object.entries(minsByCourse);
+      if (!entries.length) {
+        chartEl.innerHTML = `<div class="empty-state">${t('emptyMsg')}</div>`;
+      } else {
+        const maxMins = Math.max(...entries.map(([, m]) => m), 1);
+        chartEl.innerHTML = entries.map(([cid, mins]) => {
+          const label = cid === '__general__' ? t('noCourseOption') : (getCourseNameById(cid) || t('noCourseOption'));
+          const hrs = (mins / 60).toFixed(2);
+          const widthPct = Math.round((mins / maxMins) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span>${escapeHtml(label)}</span>
+                <span class="mono-num">${hrs}h (${mins}m)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${widthPct}%"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderGPA();
+
+      const alertBox = document.getElementById('smartAlertBox');
+      const lagging = state.courses.filter(c => getCourseProgress(c) < 40);
+      if (lagging.length) {
+        const names = lagging.map(c => `${c.code} (${getCourseProgress(c)}%)`).join(' ، ');
+        alertBox.innerHTML = `
+          <div class="strategy-item" style="border-color: var(--warning);">
+            <strong>${state.lang === 'ar' ? 'تنبيه متابعة المساقات' : 'Course Progress Notice'}</strong>
+            <span>${state.lang === 'ar'
+              ? `المساقات التالية أقل من 40% إنجازاً: ${escapeHtml(names)} — يُنصح بتخصيص جلسات بومودورو لها.`
+              : `Courses below 40% completion: ${escapeHtml(names)} — consider scheduling focused Pomodoro blocks.`}</span>
+          </div>
+        `;
+      } else {
+        alertBox.innerHTML = '';
+      }
+
+      document.getElementById('strategyList').innerHTML = t('strategies').map(st => `
+        <div class="strategy-item">
+          <strong>${escapeHtml(st.title)}</strong>
+          <span>${escapeHtml(st.body)}</span>
+        </div>
+      `).join('');
+    }
+
+    function markTo4Scale(mark) {
+      if (mark >= 90) return 4.0;
+      if (mark >= 85) return 3.7;
+      if (mark >= 80) return 3.3;
+      if (mark >= 75) return 3.0;
+      if (mark >= 70) return 2.7;
+      if (mark >= 65) return 2.3;
+      if (mark >= 60) return 2.0;
+      return 0.0;
+    }
+
+    function renderGPA() {
+      const container = document.getElementById('gpaRows');
+      if (!state.gpaItems.length) {
+        container.innerHTML = `<div class="empty-state">${t('emptyMsg')}</div>`;
+        document.getElementById('gpa100Val').textContent = '0.00%';
+        document.getElementById('gpa4Val').textContent = '0.00';
+        return;
+      }
+
+      let totalCredits = 0;
+      let weighted100 = 0;
+      let weighted4 = 0;
+
+      container.innerHTML = state.gpaItems.map(item => {
+        totalCredits += item.credits;
+        weighted100 += item.credits * item.mark;
+        weighted4 += item.credits * markTo4Scale(item.mark);
+        return `
+          <div class="task-row">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong>
+              <span class="course-meta"> • ${item.credits} ${t('creditsWord')} • <span class="mono-num">${item.mark}%</span></span>
+            </div>
+            <button class="icon-btn" onclick="deleteGpaItem('${item.id}')">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      const avg100 = totalCredits ? (weighted100 / totalCredits).toFixed(2) : '0.00';
+      const avg4 = totalCredits ? (weighted4 / totalCredits).toFixed(2) : '0.00';
+      document.getElementById('gpa100Val').textContent = `${avg100}%`;
+      document.getElementById('gpa4Val').textContent = avg4;
+    }
+
+    /* Event Handlers */
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('countdownForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('cdTitle').value.trim();
+      const courseId = document.getElementById('cdCourse').value;
+      const date = document.getElementById('cdDate').value;
+      if (!title || !date) return;
+      state.countdowns.push({
+        id: crypto.randomUUID(),
+        title,
+        courseId,
+        date
+      });
+      e.target.reset();
+      saveState();
+      renderCountdowns();
+    });
+
+    function deleteCountdown(id) {
+      state.countdowns = state.countdowns.filter(c => c.id !== id);
+      saveState();
+      renderCountdowns();
+    }
+
+    function buildNumberedItems(count, prefix) {
+      const arr = [];
+      const n = Math.max(0, parseInt(count, 10) || 0);
+      for (let i = 1; i <= n; i++) {
+        arr.push({
+          id: crypto.randomUUID(),
+          text: `${prefix} ${i}`,
+          done: false
+        });
+      }
+      return arr;
+    }
+
+    document.getElementById('courseForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const code = document.getElementById('cCode').value.trim();
+      const name = document.getElementById('cName').value.trim();
+      const credits = parseInt(document.getElementById('cCredits').value, 10) || 3;
+      if (!code || !name) return;
+
+      const course = {
+        id: crypto.randomUUID(),
+        code,
+        name,
+        credits,
+        lectures: buildNumberedItems(document.getElementById('cLecCount').value, t('secLectures')),
+        labs: buildNumberedItems(document.getElementById('cLabCount').value, t('secLabs')),
+        projects: buildNumberedItems(document.getElementById('cProjCount').value, t('secProjects')),
+        exams: buildNumberedItems(document.getElementById('cExamCount').value, t('secExams'))
+      };
+
+      state.courses.push(course);
+      e.target.reset();
+      document.getElementById('cCredits').value = '3';
+      document.getElementById('cLecCount').value = '0';
+      document.getElementById('cLabCount').value = '0';
+      document.getElementById('cProjCount').value = '0';
+      document.getElementById('cExamCount').value = '0';
+      saveState();
+      renderAll();
+    });
+
+    function deleteCourse(id) {
+      state.courses = state.courses.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function addCourseItem(courseId, sectionKey) {
+      const input = document.getElementById(`add-${courseId}-${sectionKey}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course) return;
+      course[sectionKey] = course[sectionKey] || [];
+      course[sectionKey].push({ id: crypto.randomUUID(), text, done: false });
+      input.value = '';
+      saveState();
+      renderCourses();
+      renderKPIs();
+      renderAnalytics();
+    }
+
+    function toggleCourseItem(courseId, sectionKey, itemId) {
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course || !course[sectionKey]) return;
+      const item = course[sectionKey].find(i => i.id === itemId);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderCourses();
+      renderKPIs();
+      renderAnalytics();
+    }
+
+    function deleteCourseItem(courseId, sectionKey, itemId) {
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course || !course[sectionKey]) return;
+      course[sectionKey] = course[sectionKey].filter(i => i.id !== itemId);
+      saveState();
+      renderCourses();
+      renderKPIs();
+      renderAnalytics();
+    }
+
+    document.getElementById('taskForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('tTitle').value.trim();
+      if (!title) return;
+      state.tasks.push({
+        id: crypto.randomUUID(),
+        title,
+        courseId: document.getElementById('tCourse').value,
+        priority: document.getElementById('tPrio').value,
+        dueDate: document.getElementById('tDue').value,
+        status: 'todo'
+      });
+      e.target.reset();
+      saveState();
+      renderTasksAndKanban();
+      renderKPIs();
+    });
+
+    document.getElementById('prioFilter').addEventListener('change', renderTasksAndKanban);
+
+    function toggleTaskDone(id) {
+      const task = state.tasks.find(x => x.id === id);
+      if (!task) return;
+      task.status = task.status === 'done' ? 'todo' : 'done';
+      saveState();
+      renderTasksAndKanban();
+      renderKPIs();
+    }
+
+    function changeTaskStatus(id, status) {
+      const task = state.tasks.find(x => x.id === id);
+      if (!task) return;
+      task.status = status;
+      saveState();
+      renderTasksAndKanban();
+      renderKPIs();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      renderTasksAndKanban();
+      renderKPIs();
+    }
+
+    /* Pomodoro Timer */
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFocusMinutes = parseInt(btn.dataset.mins, 10);
+        timerSeconds = currentFocusMinutes * 60;
+        updateTimerDisplay();
+      });
+    });
+
+    document.getElementById('startTimerBtn').addEventListener('click', () => {
+      if (timerRunning) return;
+      timerRunning = true;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          if (currentFocusMinutes === 60) {
+            state.sessions.push({
+              id: crypto.randomUUID(),
+              courseId: document.getElementById('focusCourseSelect').value,
+              minutes: 60,
+              at: new Date().toISOString()
+            });
+            saveState();
+            renderKPIs();
+            renderAnalytics();
+          }
+          alert(t('pomoDone'));
+          timerSeconds = currentFocusMinutes * 60;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    });
+
+    document.getElementById('pauseTimerBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerRunning = false;
+    });
+
+    document.getElementById('resetTimerBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = currentFocusMinutes * 60;
+      updateTimerDisplay();
+    });
+
+    /* Scratchpad */
+    document.getElementById('scratchpadInput').addEventListener('input', e => {
+      state.scratchpad = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('clearScratchBtn').addEventListener('click', () => {
+      state.scratchpad = '';
+      document.getElementById('scratchpadInput').value = '';
+      saveState();
+    });
+
+    /* GPA */
+    document.getElementById('gpaForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('gpaSubName').value.trim();
+      const credits = parseFloat(document.getElementById('gpaCredits').value);
+      const mark = parseFloat(document.getElementById('gpaMark').value);
+      if (!name || isNaN(credits) || isNaN(mark)) return;
+      state.gpaItems.push({ id: crypto.randomUUID(), name, credits, mark });
+      e.target.reset();
+      document.getElementById('gpaCredits').value = '3';
+      saveState();
+      renderGPA();
+    });
+
+    function deleteGpaItem(id) {
+      state.gpaItems = state.gpaItems.filter(i => i.id !== id);
+      saveState();
+      renderGPA();
+    }
+
+    /* Export / Import / Clear */
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'reem-workspace-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importFile').click();
+    });
+
+    document.getElementById('importFile').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        state = {
+          ...structuredClone(defaultState),
+          ...data
+        };
+        saveState();
+        renderAll();
+      } catch {
+        alert('Invalid JSON file.');
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if (!confirm(t('confirmClearAll'))) return;
+      const keepLang = state.lang;
+      const keepTheme = state.theme;
+      state = {
+        ...structuredClone(defaultState),
+        lang: keepLang,
+        theme: keepTheme
+      };
+      saveState();
+      renderAll();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    setInterval(renderCountdowns, 1000);
+    renderAll();
+  </script>
+</body>
+</html>

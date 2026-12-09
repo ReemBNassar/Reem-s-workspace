@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reem  | نظام دراسة لجلالة المهندسة العطيمة ريم</title>
+  <title>Reem | نظام دراسة لجلالة المهندسة العطيمة ريم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -175,6 +175,16 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      opacity: 0.92;
     }
 
     .btn-danger {
@@ -587,43 +597,18 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Pomodoro & Scratchpad */
-    .pomodoro-box {
+    /* Stopwatch & Scratchpad */
+    .stopwatch-box {
       text-align: center;
       padding: 12px 0;
     }
 
     .timer-display {
-      font-size: 3.1rem;
+      font-size: 2.9rem;
       font-weight: 700;
       color: var(--accent);
-      margin: 10px 0 14px;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--accent);
-      color: #ffffff;
+      margin: 12px 0 18px;
+      letter-spacing: 0.03em;
     }
 
     .silence-badge {
@@ -636,6 +621,14 @@
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
+    }
+
+    .session-feedback {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 12px;
+      min-height: 22px;
     }
 
     /* Chart & GPA */
@@ -722,7 +715,7 @@
         <div class="brand-mark">R</div>
         <div>
           <h1 class="greeting-title" id="greetingTitle">أهلاً بكِ يا باشمهندسة ريم</h1>
-          <p class="greeting-sub" id="greetingSub">كل دا عشان تقري يا سيادة البشمهندسة اقرييييي</p>
+          <p class="greeting-sub" id="greetingSub">كل داا عشان تقري يا جلالة المهندسة اقريييي</p>
         </div>
       </div>
 
@@ -912,21 +905,15 @@
       </div>
     </section>
 
-    <!-- TAB 4: FOCUS & SCRATCHPAD -->
+    <!-- TAB 4: FOCUS STOPWATCH & SCRATCHPAD -->
     <section class="tab-panel" id="panel-focus">
       <div class="bento-2">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title" id="pomoTitle">⏱ مؤقت بومودورو للتركيز</h2>
+            <h2 class="card-title" id="pomoTitle">⏱ ساعة إيقاف للدراسة (Stopwatch)</h2>
           </div>
 
-          <div class="pomodoro-box">
-            <div class="mode-switch">
-              <button type="button" class="mode-btn active" data-mins="60" id="modeFocus">تركيز (60د)</button>
-              <button type="button" class="mode-btn" data-mins="5" id="modeShort">راحة قصيرة (5 د)</button>
-              <button type="button" class="mode-btn" data-mins="15" id="modeLong">راحة طويلة (15 د)</button>
-            </div>
-
+          <div class="stopwatch-box">
             <div>
               <span class="silence-badge" id="silenceBadge">🔇 صمت تام — وضع عزل المشتتات</span>
             </div>
@@ -936,13 +923,16 @@
               <select class="select" id="focusCourseSelect"></select>
             </div>
 
-            <div class="timer-display mono-num" id="timerDisplay">01:00:00</div>
+            <div class="timer-display mono-num" id="timerDisplay" dir="ltr">00:00:00</div>
 
             <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
               <button type="button" class="btn btn-primary" id="startTimerBtn">▶ بدء</button>
               <button type="button" class="btn" id="pauseTimerBtn">⏸ إيقاف مؤقت</button>
-              <button type="button" class="btn" id="resetTimerBtn">↺ إعادة ضبط</button>
+              <button type="button" class="btn btn-success" id="saveSessionBtn">✓ حفظ الجلسة</button>
+              <button type="button" class="btn" id="resetTimerBtn">↺ تصفير</button>
             </div>
+
+            <div class="session-feedback" id="sessionFeedback"></div>
           </div>
         </div>
 
@@ -1037,14 +1027,13 @@
     };
 
     let state = loadState();
-    let timerSeconds = 60 * 60;
+    let elapsedSeconds = 0;
     let timerRunning = false;
     let timerInterval = null;
-    let currentFocusMinutes = 60;
 
     const i18n = {
       ar: {
-        pageTitle: 'Reem Workspace | نظام الإدارة الأكاديمية والهندسية',
+        pageTitle: 'Reem | نظام دراسة لجلالة المهندسة العطيمة ريم',
         greetingTitle: 'أهلاً بكِ يا باشمهندسة ريم',
         greetingSub: 'كل داا عشان تقري يا جلالة المهندسة اقريييي',
         saved: 'محفوظ تلقائياً',
@@ -1094,15 +1083,13 @@
         colTodo: 'قيد الانتظار',
         colDoing: 'قيد التنفيذ',
         colDone: 'مكتمل',
-        pomoTitle: '⏱ مؤقت بومودورو للتركيز',
-        modeFocus: 'تركيز (60 د)',
-        modeShort: 'راحة قصيرة (5 د)',
-        modeLong: 'راحة طويلة (15 د)',
+        pomoTitle: '⏱ ساعة إيقاف للدراسة (Stopwatch)',
         silenceBadge: '🔇 صمت تام — وضع عزل المشتتات',
         focusCourseLabel: 'ربط الجلسة بمساق لتسجيل الساعات',
         startBtn: '▶ بدء',
         pauseBtn: '⏸ إيقاف مؤقت',
-        resetBtn: '↺ إعادة ضبط',
+        saveSessionBtn: '✓ حفظ الجلسة',
+        resetBtn: '↺ تصفير',
         scratchTitle: '📝 مفكرة سريعة (Scratchpad)',
         scratchDesc: 'اكتبي ملاحظاتكِ، خطوات الحل، أو مقاطع الكود أثناء الدراسة بدون مغادرة الصفحة (تُحفظ تلقائياً).',
         clearScratchBtn: 'مسح المفكرة',
@@ -1130,7 +1117,8 @@
         mins: 'د',
         secs: 'ث',
         expired: 'حان الموعد',
-        pomoDone: 'أحسنتِ يا باشمهندسة ريم! انتهت جلسة التركيز وتم تسجيل الوقت.',
+        sessionSavedMsg: 'أحسنتِ يا باشمهندسة ريم! تم حفظ الجلسة ({mins} دقيقة) في سجلكِ.',
+        sessionTooShortMsg: 'ابدئي المؤقت لمدة دقيقة واحدة على الأقل قبل حفظ الجلسة.',
         confirmClearAll: 'هل أنتِ متأكدة من مسح جميع بياناتكِ والبدء من الصفر؟',
         strategies: [
           {
@@ -1143,12 +1131,12 @@
           },
           {
             title: 'فصل قراءة النظرية عن التنفيذ العملي واللابات',
-            body: 'خصّصي جلسات بومودورو صامتة للتطبيق العملي، التجارب، وحل النماذج السابقة لقياس جاهزيتكِ الفعلية.'
+            body: 'خصّصي جلسات دراسة صامتة للتطبيق العملي، التجارب، وحل النماذج السابقة لقياس جاهزيتكِ الفعلية.'
           }
         ]
       },
       en: {
-        pageTitle: 'Reem  | Engineering OS',
+        pageTitle: 'Reem | Engineering OS',
         greetingTitle: 'Welcome, Eng. Reem',
         greetingSub: 'I’m not a human I’m an engineer.',
         saved: 'Auto-saved',
@@ -1198,14 +1186,12 @@
         colTodo: 'To Do',
         colDoing: 'In Progress',
         colDone: 'Done',
-        pomoTitle: '⏱ Silent Pomodoro Focus Timer',
-        modeFocus: 'Focus (60m)',
-        modeShort: 'Short Break (5m)',
-        modeLong: 'Long Break (15m)',
+        pomoTitle: '⏱ Silent Study Stopwatch',
         silenceBadge: '🔇 Complete Silence — Distraction-Free Mode',
         focusCourseLabel: 'Link session to a course to log hours',
         startBtn: '▶ Start',
         pauseBtn: '⏸ Pause',
+        saveSessionBtn: '✓ Save Session',
         resetBtn: '↺ Reset',
         scratchTitle: '📝 Quick Scratchpad',
         scratchDesc: 'Jot down notes, derivations, or code snippets during study sessions without leaving the page (auto-saved).',
@@ -1234,7 +1220,8 @@
         mins: 'm',
         secs: 's',
         expired: 'Due now',
-        pomoDone: 'Great work, Eng. Reem! Focus session completed and time logged.',
+        sessionSavedMsg: 'Great work, Eng. Reem! Logged {mins} min(s) to your study record.',
+        sessionTooShortMsg: 'Run the stopwatch for at least 1 minute before saving a session.',
         confirmClearAll: 'Are you sure you want to delete all data and start fresh from zero?',
         strategies: [
           {
@@ -1247,7 +1234,7 @@
           },
           {
             title: 'Separate Theory Reading from Practical Execution',
-            body: 'Use silent Pomodoro blocks for hands-on problem solving, lab work, and timed past exams to verify real readiness.'
+            body: 'Use silent study blocks for hands-on problem solving, lab work, and timed past exams to verify real readiness.'
           }
         ]
       }
@@ -1361,13 +1348,11 @@
         prioListTitle: 'prioListTitle',
         kanbanHeading: 'kanbanHeading',
         pomoTitle: 'pomoTitle',
-        modeFocus: 'modeFocus',
-        modeShort: 'modeShort',
-        modeLong: 'modeLong',
         silenceBadge: 'silenceBadge',
         focusCourseLabel: 'focusCourseLabel',
         startTimerBtn: 'startBtn',
         pauseTimerBtn: 'pauseBtn',
+        saveSessionBtn: 'saveSessionBtn',
         resetTimerBtn: 'resetBtn',
         scratchTitle: 'scratchTitle',
         scratchDesc: 'scratchDesc',
@@ -1673,8 +1658,8 @@
           <div class="strategy-item" style="border-color: var(--warning);">
             <strong>${state.lang === 'ar' ? 'تنبيه متابعة المساقات' : 'Course Progress Notice'}</strong>
             <span>${state.lang === 'ar'
-              ? `المساقات التالية أقل من 40% إنجازاً: ${escapeHtml(names)} — يُنصح بتخصيص جلسات بومودورو لها.`
-              : `Courses below 40% completion: ${escapeHtml(names)} — consider scheduling focused Pomodoro blocks.`}</span>
+              ? `المساقات التالية أقل من 40% إنجازاً: ${escapeHtml(names)} — يُنصح بتخصيص جلسات دراسة لها.`
+              : `Courses below 40% completion: ${escapeHtml(names)} — consider scheduling focused study sessions.`}</span>
           </div>
         `;
       } else {
@@ -1910,51 +1895,30 @@
       renderKPIs();
     }
 
-    /* Pomodoro Timer */
+    /* Stopwatch Timer (Count-Up HH:MM:SS) */
     function updateTimerDisplay() {
-      const mins = Math.floor(timerSeconds / 60);
-      const secs = timerSeconds % 60;
+      const hrs = Math.floor(elapsedSeconds / 3600);
+      const mins = Math.floor((elapsedSeconds % 3600) / 60);
+      const secs = elapsedSeconds % 60;
       document.getElementById('timerDisplay').textContent =
-        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFocusMinutes = parseInt(btn.dataset.mins, 10);
-        timerSeconds = currentFocusMinutes * 60;
-        updateTimerDisplay();
-      });
-    });
+    function showSessionFeedback(msg, isWarning = false) {
+      const el = document.getElementById('sessionFeedback');
+      el.style.color = isWarning ? 'var(--warning)' : 'var(--success)';
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = '';
+      }, 4500);
+    }
 
     document.getElementById('startTimerBtn').addEventListener('click', () => {
       if (timerRunning) return;
       timerRunning = true;
       timerInterval = setInterval(() => {
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerDisplay();
-        } else {
-          clearInterval(timerInterval);
-          timerRunning = false;
-          if (currentFocusMinutes === 60) {
-            state.sessions.push({
-              id: crypto.randomUUID(),
-              courseId: document.getElementById('focusCourseSelect').value,
-              minutes: 60,
-              at: new Date().toISOString()
-            });
-            saveState();
-            renderKPIs();
-            renderAnalytics();
-          }
-          alert(t('pomoDone'));
-          timerSeconds = currentFocusMinutes * 60;
-          updateTimerDisplay();
-        }
+        elapsedSeconds++;
+        updateTimerDisplay();
       }, 1000);
     });
 
@@ -1963,11 +1927,36 @@
       timerRunning = false;
     });
 
+    document.getElementById('saveSessionBtn').addEventListener('click', () => {
+      const loggedMinutes = Math.round(elapsedSeconds / 60);
+      if (loggedMinutes < 1) {
+        showSessionFeedback(t('sessionTooShortMsg'), true);
+        return;
+      }
+      clearInterval(timerInterval);
+      timerRunning = false;
+
+      state.sessions.push({
+        id: crypto.randomUUID(),
+        courseId: document.getElementById('focusCourseSelect').value,
+        minutes: loggedMinutes,
+        at: new Date().toISOString()
+      });
+
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      saveState();
+      renderKPIs();
+      renderAnalytics();
+      showSessionFeedback(t('sessionSavedMsg').replace('{mins}', loggedMinutes));
+    });
+
     document.getElementById('resetTimerBtn').addEventListener('click', () => {
       clearInterval(timerInterval);
       timerRunning = false;
-      timerSeconds = currentFocusMinutes * 60;
+      elapsedSeconds = 0;
       updateTimerDisplay();
+      document.getElementById('sessionFeedback').textContent = '';
     });
 
     /* Scratchpad */

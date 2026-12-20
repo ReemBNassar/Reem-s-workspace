@@ -1170,9 +1170,12 @@
 
       <!-- Side Daily Schedule Panel -->
       <aside class="side-daily-panel" id="sideDailyPanel">
-        <div class="card-header" style="margin-bottom: 12px;">
+        <div class="card-header" style="margin-bottom: 10px;">
           <h3 class="card-title" id="sideDailyTitle" style="font-size: 0.98rem;">📌 جدولي اليوم</h3>
-          <span class="badge prio-normal mono-num" id="sideDailyCount">0</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="badge prio-normal mono-num" id="sideDailyCount">0</span>
+            <button type="button" class="btn btn-sm" id="sideRefreshBtn" onclick="refreshDailySnapshot()" title="تحديث لليوم">↺</button>
+          </div>
         </div>
         <p class="greeting-sub" id="sideDailySub" style="font-size: 0.78rem; margin-bottom: 12px;">
           اختاري المهمة التي تعملين عليها الآن، ثم اضغطي «دن» عند الانتهاء.
@@ -1210,7 +1213,9 @@
         endDate: '',
         includeTasks: true
       },
-      activeFocusItemKey: null
+      activeFocusItemKey: null,
+      dailySnapshotDate: null,
+      dailySnapshotKeys: []
     };
 
     let state = loadState();
@@ -1334,6 +1339,8 @@
         sideDoNowBtn: 'أعملها الآن',
         sideDoingNowBadge: 'شغالة عليها الآن',
         sideDoneBtn: '✓ دن',
+        sideRefreshBtn: '↺ تحديث اليوم',
+        sideDoneTag: 'مكتمل اليوم',
         confirmClearAll: 'هل أنتِ متأكدة من مسح جميع بياناتكِ والبدء من الصفر؟',
         strategies: [
           {
@@ -1467,6 +1474,8 @@
         sideDoNowBtn: 'Work on it',
         sideDoingNowBadge: 'Active now',
         sideDoneBtn: '✓ Done',
+        sideRefreshBtn: '↺ Refresh Today',
+        sideDoneTag: 'Done today',
         confirmClearAll: 'Are you sure you want to delete all data and start fresh from zero?',
         strategies: [
           {
@@ -1513,7 +1522,9 @@
             endDate: typeof parsed.planner?.endDate === 'string' ? parsed.planner.endDate : '',
             includeTasks: parsed.planner?.includeTasks !== false
           },
-          activeFocusItemKey: typeof parsed.activeFocusItemKey === 'string' ? parsed.activeFocusItemKey : null
+          activeFocusItemKey: typeof parsed.activeFocusItemKey === 'string' ? parsed.activeFocusItemKey : null,
+          dailySnapshotDate: typeof parsed.dailySnapshotDate === 'string' ? parsed.dailySnapshotDate : null,
+          dailySnapshotKeys: Array.isArray(parsed.dailySnapshotKeys) ? parsed.dailySnapshotKeys : []
         };
       } catch {
         return structuredClone(defaultState);
@@ -2491,12 +2502,69 @@
         endDate: document.getElementById('planEndDate').value,
         includeTasks: document.getElementById('planIncludeTasks').checked
       };
+      state.dailySnapshotDate = getLocalDateKey();
+      state.dailySnapshotKeys = buildTodaySnapshotKeys();
       saveState();
       renderPlanner();
+      renderSideDailyPanel();
     });
 
-        /* Side Daily Schedule Panel */
-    function getTodaySideItems() {
+        /* Side Daily Schedule Panel (Snapshot-Locked to Today) */
+    function getLocalDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getAllPlanItems(scope, includeTasks) {
+      const items = [];
+      const secLabels = {
+        lectures: t('secLectures'),
+        labs: t('secLabs'),
+        projects: t('secProjects'),
+        exams: t('secExams')
+      };
+      const targetCourses = scope === 'all'
+        ? state.courses
+        : state.courses.filter(c => c.id === scope);
+
+      for (const course of targetCourses) {
+        for (const sec of ['lectures', 'labs', 'projects', 'exams']) {
+          for (const it of (course[sec] || [])) {
+            items.push({
+              kind: 'course',
+              courseId: course.id,
+              courseCode: course.code,
+              sectionKey: sec,
+              sectionLabel: secLabels[sec],
+              itemId: it.id,
+              text: it.text,
+              done: Boolean(it.done)
+            });
+          }
+        }
+      }
+
+      if (includeTasks) {
+        for (const tk of state.tasks) {
+          if (scope === 'all' || tk.courseId === scope) {
+            items.push({
+              kind: 'task',
+              taskId: tk.id,
+              courseCode: tk.courseId ? (state.courses.find(c => c.id === tk.courseId)?.code || '') : '',
+              text: tk.title,
+              done: tk.status === 'done'
+            });
+          }
+        }
+      }
+      return items;
+    }
+
+    function getSideItemKey(it) {
+      return it.kind === 'course' ? `c:${it.courseId}:${it.sectionKey}:${it.itemId}` : `t:${it.taskId}`;
+    }
+
+    function buildTodaySnapshotKeys() {
       const planner = state.planner || { scope: 'all', endDate: '', includeTasks: true };
       const allPending = getPendingPlanItems(planner.scope || 'all', planner.includeTasks !== false);
 
@@ -2509,41 +2577,67 @@
           const base = Math.floor(allPending.length / diffDays);
           const rem = allPending.length % diffDays;
           const todayCount = Math.max(1, base + (rem > 0 ? 1 : 0));
-          return allPending.slice(0, todayCount);
+          return allPending.slice(0, todayCount).map(getSideItemKey);
         }
       }
-
-      // Fallback: show up to 8 pending tasks/items
-      return allPending.slice(0, 8);
+      return allPending.slice(0, 8).map(getSideItemKey);
     }
 
-    function getSideItemKey(it) {
-      return it.kind === 'course' ? `c:${it.courseId}:${it.sectionKey}:${it.itemId}` : `t:${it.taskId}`;
+    function ensureDailySnapshot() {
+      const todayKey = getLocalDateKey();
+      const hasValidKeys = Array.isArray(state.dailySnapshotKeys) && state.dailySnapshotKeys.length > 0;
+      if (state.dailySnapshotDate !== todayKey || !hasValidKeys) {
+        state.dailySnapshotDate = todayKey;
+        state.dailySnapshotKeys = buildTodaySnapshotKeys();
+        saveState();
+      }
+    }
+
+    function refreshDailySnapshot() {
+      state.dailySnapshotDate = getLocalDateKey();
+      state.dailySnapshotKeys = buildTodaySnapshotKeys();
+      saveState();
+      renderSideDailyPanel();
     }
 
     function renderSideDailyPanel() {
       const listEl = document.getElementById('sideDailyList');
       const countEl = document.getElementById('sideDailyCount');
+      const refreshBtn = document.getElementById('sideRefreshBtn');
       if (!listEl || !countEl) return;
 
-      const items = getTodaySideItems();
-      countEl.textContent = items.length;
+      if (refreshBtn) refreshBtn.title = t('sideRefreshBtn');
 
-      if (!items.length) {
+      ensureDailySnapshot();
+
+      const planner = state.planner || { scope: 'all', endDate: '', includeTasks: true };
+      const allMap = new Map(
+        getAllPlanItems(planner.scope || 'all', planner.includeTasks !== false).map(it => [getSideItemKey(it), it])
+      );
+
+      const todayItems = (state.dailySnapshotKeys || [])
+        .map(k => allMap.get(k))
+        .filter(Boolean);
+
+      const remainingCount = todayItems.filter(it => !it.done).length;
+      countEl.textContent = `${remainingCount}/${todayItems.length}`;
+
+      if (!todayItems.length) {
         listEl.innerHTML = `<div class="empty-state" style="padding:18px 10px; font-size:0.82rem;">${t('sideDailyEmpty')}</div>`;
         return;
       }
 
-      // Put the active item first
-      const sorted = [...items].sort((a, b) => {
+      // Active item first, completed items stay in today's list
+      const sorted = [...todayItems].sort((a, b) => {
         const aAct = getSideItemKey(a) === state.activeFocusItemKey ? -1 : 0;
         const bAct = getSideItemKey(b) === state.activeFocusItemKey ? -1 : 0;
-        return aAct - bAct;
+        if (aAct !== bAct) return aAct - bAct;
+        return Number(a.done) - Number(b.done);
       });
 
       listEl.innerHTML = sorted.map(it => {
         const key = getSideItemKey(it);
-        const isActive = state.activeFocusItemKey === key;
+        const isActive = !it.done && state.activeFocusItemKey === key;
         const label = it.kind === 'course'
           ? `<strong>${escapeHtml(it.courseCode)}</strong> — ${escapeHtml(it.text)}`
           : `${it.courseCode ? `<strong>${escapeHtml(it.courseCode)}</strong>: ` : ''}${escapeHtml(it.text)}`;
@@ -2553,24 +2647,27 @@
           : `completeSideTask('${it.taskId}','${key}')`;
 
         return `
-          <div class="side-item ${isActive ? 'is-active' : ''}">
+          <div class="side-item ${isActive ? 'is-active' : ''}" style="${it.done ? 'opacity:0.72;' : ''}">
             <div class="side-item-top">
               <div>
                 ${isActive ? `<div style="margin-bottom:4px;"><span class="active-now-pill">● ${t('sideDoingNowBadge')}</span></div>` : ''}
-                <div>${label}</div>
+                ${it.done ? `<div style="margin-bottom:4px;"><span class="badge" style="background:var(--success-bg); color:var(--success);">${t('sideDoneTag')}</span></div>` : ''}
+                <div class="${it.done ? 'done-text' : ''}">${label}</div>
                 <div class="course-meta" style="font-size:0.74rem;">
                   ${it.kind === 'course' ? escapeHtml(it.sectionLabel) : t('planTaskTag')}
                 </div>
               </div>
             </div>
-            <div class="side-item-actions">
-              <button type="button" class="btn btn-sm ${isActive ? 'btn-primary' : ''}" onclick="setActiveSideItem('${key}')">
-                ${t('sideDoNowBtn')}
-              </button>
-              <button type="button" class="btn btn-sm btn-success" onclick="${doneAction}">
-                ${t('sideDoneBtn')}
-              </button>
-            </div>
+            ${it.done ? '' : `
+              <div class="side-item-actions">
+                <button type="button" class="btn btn-sm ${isActive ? 'btn-primary' : ''}" onclick="setActiveSideItem('${key}')">
+                  ${t('sideDoNowBtn')}
+                </button>
+                <button type="button" class="btn btn-sm btn-success" onclick="${doneAction}">
+                  ${t('sideDoneBtn')}
+                </button>
+              </div>
+            `}
           </div>
         `;
       }).join('');
@@ -2596,7 +2693,7 @@
       renderSideDailyPanel();
     }
 
-        /* GPA */
+    /* GPA */
     document.getElementById('gpaForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('gpaSubName').value.trim();

@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reem | نظام دراسة لجلالة المهندسة العطيمة ريم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg-page: #f6f4fb;
@@ -79,7 +82,10 @@
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
     }
 
-    code, pre, textarea.mono, .mono-num {
+    code,
+    pre,
+    textarea.mono,
+    .mono-num {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
@@ -271,8 +277,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .kpi-grid {
@@ -353,7 +366,9 @@
       color: var(--text-secondary);
     }
 
-    .input, .select, .textarea {
+    .input,
+    .select,
+    .textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
@@ -365,7 +380,9 @@
       transition: border-color var(--transition), box-shadow var(--transition);
     }
 
-    .input:focus, .select:focus, .textarea:focus {
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
@@ -541,9 +558,20 @@
       font-weight: 700;
     }
 
-    .prio-urgent { background: var(--danger-bg); color: var(--danger); }
-    .prio-important { background: var(--warning-bg); color: var(--warning); }
-    .prio-normal { background: var(--accent-soft); color: var(--accent); }
+    .prio-urgent {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .prio-important {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .prio-normal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
     .task-row {
       display: flex;
@@ -707,6 +735,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="app-shell">
     <!-- Top Header -->
@@ -739,6 +768,7 @@
       <button class="nav-tab" data-tab="courses" id="tabCourses">المساقات الدراسية</button>
       <button class="nav-tab" data-tab="tasks" id="tabTasks">المهام والكانبان</button>
       <button class="nav-tab" data-tab="focus" id="tabFocus">التركيز والمفكرة</button>
+      <button class="nav-tab" data-tab="planner" id="tabPlanner">خطة الإنهاء اليومية</button>
       <button class="nav-tab" data-tab="analytics" id="tabAnalytics">الإحصائيات والمعدل والدعم</button>
     </nav>
 
@@ -944,8 +974,63 @@
           <p class="greeting-sub" id="scratchDesc" style="margin-bottom: 10px;">
             اكتبي ملاحظاتكِ، خطوات الحل، أو مقاطع الكود أثناء الدراسة بدون مغادرة الصفحة (تُحفظ تلقائياً).
           </p>
-          <textarea class="textarea mono" id="scratchpadInput" rows="12" placeholder="// notes, equations, code snippets..."></textarea>
+          <textarea class="textarea mono" id="scratchpadInput" rows="12"
+            placeholder="// notes, equations, code snippets..."></textarea>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB 4.5: DAILY STUDY PLANNER -->
+    <section class="tab-panel" id="panel-planner">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <h2 class="card-title" id="plannerHeading">📅 خطة الإنهاء اليومية (توزيع متساوٍ)</h2>
+        </div>
+        <form id="plannerForm" class="form-grid">
+          <div class="field">
+            <label id="planScopeLabel">النطاق (مساق محدد أو الكل)</label>
+            <select class="select" id="planScope"></select>
+          </div>
+          <div class="field">
+            <label id="planEndDateLabel">تاريخ الانتهاء المستهدف</label>
+            <input type="date" class="input" id="planEndDate" required />
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding-bottom:10px;">
+              <input type="checkbox" id="planIncludeTasks" checked style="accent-color:var(--accent); width:16px; height:16px;" />
+              <span id="planIncludeTasksLabel">تضمين المهام غير المنجزة</span>
+            </label>
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" id="planCalcBtn">توليد / تحديث الخطة</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="kpi-grid" id="plannerKpis" style="display:none;">
+        <div class="card">
+          <div class="kpi-label" id="planTotalLabel">إجمالي البنود المتبقية</div>
+          <div class="kpi-value mono-num" id="planTotalVal">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label" id="planDaysLabel">الأيام المتبقية</div>
+          <div class="kpi-value mono-num" id="planDaysVal">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label" id="planDailyLabel">الحصة اليومية المطلوبة</div>
+          <div class="kpi-value mono-num" id="planDailyVal">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label" id="planLoadLabel">حالة الضغط</div>
+          <div class="kpi-value" id="planLoadVal" style="font-size:1.25rem;">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="planScheduleTitle">جدول التوزيع اليومي المتساوي</h3>
+        </div>
+        <div id="plannerOutput"></div>
       </div>
     </section>
 
@@ -957,6 +1042,13 @@
             <h2 class="card-title" id="hoursChartTitle">📊 توزيع ساعات التركيز حسب المساق</h2>
           </div>
           <div id="hoursChartContainer"></div>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);">
+            <h3 id="sessionLogTitle" style="font-size: 0.92rem; font-weight: 800; margin-bottom: 10px;">
+              سجل الجلسات المحفوظة
+            </h3>
+            <div id="sessionLogContainer"></div>
+          </div>
         </div>
 
         <div class="card">
@@ -983,7 +1075,8 @@
 
           <div id="gpaRows" style="margin-bottom: 14px;"></div>
 
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <div
+            style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
             <div>
               <span class="greeting-sub" id="gpa100Label">المعدل (100%): </span>
               <strong class="mono-num" id="gpa100Val" style="color: var(--accent); font-size: 1.15rem;">0.00%</strong>
@@ -1023,12 +1116,20 @@
       countdowns: [],
       sessions: [],
       gpaItems: [],
-      scratchpad: ''
+      scratchpad: '',
+      stopwatch: {
+        startedAt: null,
+        accumulatedSeconds: 0,
+        running: false
+      },
+      planner: {
+        scope: 'all',
+        endDate: '',
+        includeTasks: true
+      }
     };
 
     let state = loadState();
-    let elapsedSeconds = 0;
-    let timerRunning = false;
     let timerInterval = null;
 
     const i18n = {
@@ -1047,6 +1148,7 @@
         tabCourses: 'المساقات الدراسية',
         tabTasks: 'المهام والكانبان',
         tabFocus: 'التركيز والمفكرة',
+        tabPlanner: 'خطة الإنهاء اليومية',
         tabAnalytics: 'الإحصائيات والمعدل والدعم',
         kpiCoursesLabel: 'إجمالي المساقات',
         kpiProgressLabel: 'متوسط إنجاز المواد',
@@ -1094,6 +1196,9 @@
         scratchDesc: 'اكتبي ملاحظاتكِ، خطوات الحل، أو مقاطع الكود أثناء الدراسة بدون مغادرة الصفحة (تُحفظ تلقائياً).',
         clearScratchBtn: 'مسح المفكرة',
         hoursChartTitle: '📊 توزيع ساعات التركيز حسب المساق',
+        sessionLogTitle: 'سجل الجلسات المحفوظة',
+        noSessionsYet: 'لا توجد جلسات مسجلة بعد.',
+        minsUnit: 'دقيقة',
         gpaTitle: '🎓 حاسبة المعدل الفصلي / التراكمي',
         gpaSubLabel: 'اسم المساق',
         gpaCrLabel: 'الساعات',
@@ -1119,6 +1224,26 @@
         expired: 'حان الموعد',
         sessionSavedMsg: 'أحسنتِ يا باشمهندسة ريم! تم حفظ الجلسة ({mins} دقيقة) في سجلكِ.',
         sessionTooShortMsg: 'ابدئي المؤقت لمدة دقيقة واحدة على الأقل قبل حفظ الجلسة.',
+        plannerHeading: '📅 خطة الإنهاء اليومية (توزيع متساوٍ)',
+        planScopeLabel: 'النطاق (مساق محدد أو الكل)',
+        planScopeAll: 'جميع المساقات',
+        planEndDateLabel: 'تاريخ الانتهاء المستهدف',
+        planIncludeTasksLabel: 'تضمين المهام غير المنجزة',
+        planCalcBtn: 'توليد / تحديث الخطة',
+        planTotalLabel: 'إجمالي البنود المتبقية',
+        planDaysLabel: 'الأيام المتبقية',
+        planDailyLabel: 'الحصة اليومية المطلوبة',
+        planLoadLabel: 'حالة الضغط',
+        planScheduleTitle: 'جدول التوزيع اليومي المتساوي',
+        planNeedDate: 'اختاري تاريخ انتهاء مستهدف واضغطي توليد الخطة.',
+        planAllDone: 'ممتاز! لا توجد بنود أو مهام متبقية ضمن هذا النطاق.',
+        planPastDate: 'التاريخ المختار ماضٍ أو اليوم؛ اختاري تاريخاً بعد اليوم على الأقل أو أنجزي البنود المتبقية اليوم.',
+        planLoadEasy: 'مريح',
+        planLoadMed: 'متوازن',
+        planLoadHigh: 'مضغوط',
+        planDayPrefix: 'اليوم',
+        planItemUnit: 'بند/يوم',
+        planTaskTag: 'مهمة',
         confirmClearAll: 'هل أنتِ متأكدة من مسح جميع بياناتكِ والبدء من الصفر؟',
         strategies: [
           {
@@ -1150,6 +1275,7 @@
         tabCourses: 'Courses',
         tabTasks: 'Tasks & Kanban',
         tabFocus: 'Focus & Scratchpad',
+        tabPlanner: 'Daily Study Plan',
         tabAnalytics: 'Analytics, GPA & Support',
         kpiCoursesLabel: 'Total Courses',
         kpiProgressLabel: 'Average Course Progress',
@@ -1197,6 +1323,9 @@
         scratchDesc: 'Jot down notes, derivations, or code snippets during study sessions without leaving the page (auto-saved).',
         clearScratchBtn: 'Clear Pad',
         hoursChartTitle: '📊 Focus Hours by Course',
+        sessionLogTitle: 'Saved Sessions Log',
+        noSessionsYet: 'No study sessions logged yet.',
+        minsUnit: 'min',
         gpaTitle: '🎓 GPA Calculator (100% & 4.0)',
         gpaSubLabel: 'Course Name',
         gpaCrLabel: 'Credits',
@@ -1222,6 +1351,26 @@
         expired: 'Due now',
         sessionSavedMsg: 'Great work, Eng. Reem! Logged {mins} min(s) to your study record.',
         sessionTooShortMsg: 'Run the stopwatch for at least 1 minute before saving a session.',
+        plannerHeading: '📅 Daily Study Plan (Even Distribution)',
+        planScopeLabel: 'Scope (Single Course or All)',
+        planScopeAll: 'All Courses',
+        planEndDateLabel: 'Target Finish Date',
+        planIncludeTasksLabel: 'Include incomplete tasks',
+        planCalcBtn: 'Generate / Update Plan',
+        planTotalLabel: 'Remaining Items',
+        planDaysLabel: 'Days Left',
+        planDailyLabel: 'Daily Quota',
+        planLoadLabel: 'Workload Status',
+        planScheduleTitle: 'Even Daily Breakdown',
+        planNeedDate: 'Choose a target finish date and click Generate Plan.',
+        planAllDone: 'Awesome! No remaining items or tasks in this scope.',
+        planPastDate: 'Selected date is today or in the past; pick a future date to distribute evenly.',
+        planLoadEasy: 'Light',
+        planLoadMed: 'Balanced',
+        planLoadHigh: 'Intense',
+        planDayPrefix: 'Day',
+        planItemUnit: 'items/day',
+        planTaskTag: 'Task',
         confirmClearAll: 'Are you sure you want to delete all data and start fresh from zero?',
         strategies: [
           {
@@ -1257,7 +1406,17 @@
           countdowns: Array.isArray(parsed.countdowns) ? parsed.countdowns : [],
           sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
           gpaItems: Array.isArray(parsed.gpaItems) ? parsed.gpaItems : [],
-          scratchpad: typeof parsed.scratchpad === 'string' ? parsed.scratchpad : ''
+          scratchpad: typeof parsed.scratchpad === 'string' ? parsed.scratchpad : '',
+          stopwatch: {
+            startedAt: typeof parsed.stopwatch?.startedAt === 'number' ? parsed.stopwatch.startedAt : null,
+            accumulatedSeconds: Number(parsed.stopwatch?.accumulatedSeconds) || 0,
+            running: Boolean(parsed.stopwatch?.running)
+          },
+          planner: {
+            scope: parsed.planner?.scope || 'all',
+            endDate: typeof parsed.planner?.endDate === 'string' ? parsed.planner.endDate : '',
+            includeTasks: parsed.planner?.includeTasks !== false
+          }
         };
       } catch {
         return structuredClone(defaultState);
@@ -1311,7 +1470,18 @@
         tabCourses: 'tabCourses',
         tabTasks: 'tabTasks',
         tabFocus: 'tabFocus',
+        tabPlanner: 'tabPlanner',
         tabAnalytics: 'tabAnalytics',
+        plannerHeading: 'plannerHeading',
+        planScopeLabel: 'planScopeLabel',
+        planEndDateLabel: 'planEndDateLabel',
+        planIncludeTasksLabel: 'planIncludeTasksLabel',
+        planCalcBtn: 'planCalcBtn',
+        planTotalLabel: 'planTotalLabel',
+        planDaysLabel: 'planDaysLabel',
+        planDailyLabel: 'planDailyLabel',
+        planLoadLabel: 'planLoadLabel',
+        planScheduleTitle: 'planScheduleTitle',
         kpiCoursesLabel: 'kpiCoursesLabel',
         kpiProgressLabel: 'kpiProgressLabel',
         kpiTasksLabel: 'kpiTasksLabel',
@@ -1358,6 +1528,7 @@
         scratchDesc: 'scratchDesc',
         clearScratchBtn: 'clearScratchBtn',
         hoursChartTitle: 'hoursChartTitle',
+        sessionLogTitle: 'sessionLogTitle',
         gpaTitle: 'gpaTitle',
         gpaSubLabel: 'gpaSubLabel',
         gpaCrLabel: 'gpaCrLabel',
@@ -1389,6 +1560,13 @@
           sel.value = prev;
         }
       }
+      const planSel = document.getElementById('planScope');
+      if (planSel) {
+        const currentScope = state.planner?.scope || 'all';
+        planSel.innerHTML = `<option value="all">${t('planScopeAll')}</option>` +
+          state.courses.map(c => `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.name)}</option>`).join('');
+        planSel.value = (currentScope === 'all' || state.courses.some(c => c.id === currentScope)) ? currentScope : 'all';
+      }
     }
 
     function renderAll() {
@@ -1399,8 +1577,10 @@
       renderCourses();
       renderTasksAndKanban();
       renderAnalytics();
+      renderPlanner();
       document.getElementById('scratchpadInput').value = state.scratchpad || '';
       updateTimerDisplay();
+      startStopwatchLoop();
     }
 
     function renderKPIs() {
@@ -1475,10 +1655,10 @@
       }).join('');
 
       const secMeta = [
-        { key: 'lectures', label: t('secLectures') },
-        { key: 'labs', label: t('secLabs') },
-        { key: 'projects', label: t('secProjects') },
-        { key: 'exams', label: t('secExams') }
+        {key: 'lectures', label: t('secLectures')},
+        {key: 'labs', label: t('secLabs')},
+        {key: 'projects', label: t('secProjects')},
+        {key: 'exams', label: t('secExams')}
       ];
 
       container.innerHTML = state.courses.map(c => {
@@ -1498,9 +1678,9 @@
 
             <div class="sections-grid">
               ${secMeta.map(sec => {
-                const items = c[sec.key] || [];
-                const doneCount = items.filter(i => i.done).length;
-                return `
+          const items = c[sec.key] || [];
+          const doneCount = items.filter(i => i.done).length;
+          return `
                   <div class="section-box">
                     <div class="section-head">
                       <span>${sec.label}</span>
@@ -1523,7 +1703,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+        }).join('')}
             </div>
           </article>
         `;
@@ -1585,9 +1765,9 @@
       }
 
       const cols = [
-        { key: 'todo', title: t('colTodo') },
-        { key: 'doing', title: t('colDoing') },
-        { key: 'done', title: t('colDone') }
+        {key: 'todo', title: t('colTodo')},
+        {key: 'doing', title: t('colDoing')},
+        {key: 'done', title: t('colDone')}
       ];
 
       kanbanEl.innerHTML = cols.map(col => {
@@ -1619,6 +1799,46 @@
       }).join('');
     }
 
+    function renderSessionLog() {
+      const container = document.getElementById('sessionLogContainer');
+      if (!container) return;
+
+      if (!state.sessions.length) {
+        container.innerHTML = `<div class="empty-state">${t('noSessionsYet')}</div>`;
+        return;
+      }
+
+      const sorted = [...state.sessions].sort((a, b) => new Date(b.at) - new Date(a.at));
+      container.innerHTML = sorted.map(s => {
+        const label = s.courseId ? (getCourseNameById(s.courseId) || t('noCourseOption')) : t('noCourseOption');
+        const dateStr = s.at
+          ? new Date(s.at).toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US', {
+              dateStyle: 'short',
+              timeStyle: 'short'
+            })
+          : '';
+        return `
+          <div class="task-row" style="margin-bottom: 8px;">
+            <div>
+              <strong>${escapeHtml(label)}</strong>
+              <div class="course-meta">
+                <span class="mono-num">${s.minutes} ${t('minsUnit')}</span>
+                ${dateStr ? ` • <span class="mono-num">${escapeHtml(dateStr)}</span>` : ''}
+              </div>
+            </div>
+            <button class="icon-btn" onclick="deleteSession('${s.id}')" title="${t('deleteBtn')}">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteSession(id) {
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      saveState();
+      renderKPIs();
+      renderAnalytics();
+    }
+
     function renderAnalytics() {
       const chartEl = document.getElementById('hoursChartContainer');
       const minsByCourse = {};
@@ -1648,6 +1868,7 @@
         }).join('');
       }
 
+      renderSessionLog();
       renderGPA();
 
       const alertBox = document.getElementById('smartAlertBox');
@@ -1658,8 +1879,8 @@
           <div class="strategy-item" style="border-color: var(--warning);">
             <strong>${state.lang === 'ar' ? 'تنبيه متابعة المساقات' : 'Course Progress Notice'}</strong>
             <span>${state.lang === 'ar'
-              ? `المساقات التالية أقل من 40% إنجازاً: ${escapeHtml(names)} — يُنصح بتخصيص جلسات دراسة لها.`
-              : `Courses below 40% completion: ${escapeHtml(names)} — consider scheduling focused study sessions.`}</span>
+            ? `المساقات التالية أقل من 40% إنجازاً: ${escapeHtml(names)} — يُنصح بتخصيص جلسات دراسة لها.`
+            : `Courses below 40% completion: ${escapeHtml(names)} — consider scheduling focused study sessions.`}</span>
           </div>
         `;
       } else {
@@ -1820,7 +2041,7 @@
       const course = state.courses.find(c => c.id === courseId);
       if (!course) return;
       course[sectionKey] = course[sectionKey] || [];
-      course[sectionKey].push({ id: crypto.randomUUID(), text, done: false });
+      course[sectionKey].push({id: crypto.randomUUID(), text, done: false});
       input.value = '';
       saveState();
       renderCourses();
@@ -1895,13 +2116,28 @@
       renderKPIs();
     }
 
-    /* Stopwatch Timer (Count-Up HH:MM:SS) */
+    /* Stopwatch Timer (Persistent Count-Up HH:MM:SS) */
+    function getElapsedSeconds() {
+      const sw = state.stopwatch || { startedAt: null, accumulatedSeconds: 0, running: false };
+      if (sw.running && typeof sw.startedAt === 'number') {
+        return sw.accumulatedSeconds + Math.max(0, Math.floor((Date.now() - sw.startedAt) / 1000));
+      }
+      return sw.accumulatedSeconds || 0;
+    }
+
     function updateTimerDisplay() {
-      const hrs = Math.floor(elapsedSeconds / 3600);
-      const mins = Math.floor((elapsedSeconds % 3600) / 60);
-      const secs = elapsedSeconds % 60;
+      const total = getElapsedSeconds();
+      const hrs = Math.floor(total / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
       document.getElementById('timerDisplay').textContent =
         `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startStopwatchLoop() {
+      clearInterval(timerInterval);
+      if (!state.stopwatch.running) return;
+      timerInterval = setInterval(updateTimerDisplay, 1000);
     }
 
     function showSessionFeedback(msg, isWarning = false) {
@@ -1914,27 +2150,32 @@
     }
 
     document.getElementById('startTimerBtn').addEventListener('click', () => {
-      if (timerRunning) return;
-      timerRunning = true;
-      timerInterval = setInterval(() => {
-        elapsedSeconds++;
-        updateTimerDisplay();
-      }, 1000);
+      if (state.stopwatch.running) return;
+      state.stopwatch.startedAt = Date.now();
+      state.stopwatch.running = true;
+      saveState();
+      updateTimerDisplay();
+      startStopwatchLoop();
     });
 
     document.getElementById('pauseTimerBtn').addEventListener('click', () => {
+      if (!state.stopwatch.running) return;
+      state.stopwatch.accumulatedSeconds = getElapsedSeconds();
+      state.stopwatch.startedAt = null;
+      state.stopwatch.running = false;
       clearInterval(timerInterval);
-      timerRunning = false;
+      saveState();
+      updateTimerDisplay();
     });
 
     document.getElementById('saveSessionBtn').addEventListener('click', () => {
-      const loggedMinutes = Math.round(elapsedSeconds / 60);
+      const totalSeconds = getElapsedSeconds();
+      const loggedMinutes = Math.round(totalSeconds / 60);
       if (loggedMinutes < 1) {
         showSessionFeedback(t('sessionTooShortMsg'), true);
         return;
       }
       clearInterval(timerInterval);
-      timerRunning = false;
 
       state.sessions.push({
         id: crypto.randomUUID(),
@@ -1943,9 +2184,9 @@
         at: new Date().toISOString()
       });
 
-      elapsedSeconds = 0;
-      updateTimerDisplay();
+      state.stopwatch = { startedAt: null, accumulatedSeconds: 0, running: false };
       saveState();
+      updateTimerDisplay();
       renderKPIs();
       renderAnalytics();
       showSessionFeedback(t('sessionSavedMsg').replace('{mins}', loggedMinutes));
@@ -1953,8 +2194,8 @@
 
     document.getElementById('resetTimerBtn').addEventListener('click', () => {
       clearInterval(timerInterval);
-      timerRunning = false;
-      elapsedSeconds = 0;
+      state.stopwatch = { startedAt: null, accumulatedSeconds: 0, running: false };
+      saveState();
       updateTimerDisplay();
       document.getElementById('sessionFeedback').textContent = '';
     });
@@ -1971,14 +2212,190 @@
       saveState();
     });
 
-    /* GPA */
+    /* Daily Study Planner (Even Distribution) */
+    function getPendingPlanItems(scope, includeTasks) {
+      const items = [];
+      const secLabels = {
+        lectures: t('secLectures'),
+        labs: t('secLabs'),
+        projects: t('secProjects'),
+        exams: t('secExams')
+      };
+      const targetCourses = scope === 'all'
+        ? state.courses
+        : state.courses.filter(c => c.id === scope);
+
+      for (const course of targetCourses) {
+        for (const sec of ['lectures', 'labs', 'projects', 'exams']) {
+          for (const it of (course[sec] || [])) {
+            if (!it.done) {
+              items.push({
+                kind: 'course',
+                courseId: course.id,
+                courseCode: course.code,
+                sectionKey: sec,
+                sectionLabel: secLabels[sec],
+                itemId: it.id,
+                text: it.text
+              });
+            }
+          }
+        }
+      }
+
+      if (includeTasks) {
+        for (const tk of state.tasks) {
+          if (tk.status !== 'done' && (scope === 'all' || tk.courseId === scope)) {
+            items.push({
+              kind: 'task',
+              taskId: tk.id,
+              courseCode: tk.courseId ? (state.courses.find(c => c.id === tk.courseId)?.code || '') : '',
+              text: tk.title
+            });
+          }
+        }
+      }
+      return items;
+    }
+
+    function renderPlanner() {
+      const out = document.getElementById('plannerOutput');
+      const kpis = document.getElementById('plannerKpis');
+      const dateInput = document.getElementById('planEndDate');
+      const includeEl = document.getElementById('planIncludeTasks');
+      if (!out || !kpis || !dateInput || !includeEl) return;
+
+      const planner = state.planner || { scope: 'all', endDate: '', includeTasks: true };
+      dateInput.value = planner.endDate || '';
+      includeEl.checked = planner.includeTasks !== false;
+
+      if (!planner.endDate) {
+        kpis.style.display = 'none';
+        out.innerHTML = `<div class="empty-state">${t('planNeedDate')}</div>`;
+        return;
+      }
+
+      const items = getPendingPlanItems(planner.scope, planner.includeTasks !== false);
+      if (!items.length) {
+        kpis.style.display = 'none';
+        out.innerHTML = `<div class="empty-state">${t('planAllDone')}</div>`;
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const end = new Date(planner.endDate + 'T00:00:00');
+      const diffDays = Math.round((end.getTime() - today.getTime()) / 86400000);
+
+      if (isNaN(diffDays) || diffDays < 1) {
+        kpis.style.display = 'none';
+        out.innerHTML = `<div class="empty-state">${t('planPastDate')}</div>`;
+        return;
+      }
+
+      const total = items.length;
+      const dailyAvg = Math.ceil(total / diffDays);
+      let loadText = t('planLoadEasy');
+      let loadColor = 'var(--success)';
+      if (dailyAvg >= 6) {
+        loadText = t('planLoadHigh');
+        loadColor = 'var(--danger)';
+      } else if (dailyAvg >= 3) {
+        loadText = t('planLoadMed');
+        loadColor = 'var(--warning)';
+      }
+
+      kpis.style.display = 'grid';
+      document.getElementById('planTotalVal').textContent = total;
+      document.getElementById('planDaysVal').textContent = diffDays;
+      document.getElementById('planDailyVal').textContent = `${dailyAvg} ${t('planItemUnit')}`;
+      const loadEl = document.getElementById('planLoadVal');
+      loadEl.textContent = loadText;
+      loadEl.style.color = loadColor;
+
+      // Even distribution across days
+      const base = Math.floor(total / diffDays);
+      let remainder = total % diffDays;
+      let idx = 0;
+      const dayCards = [];
+
+      for (let d = 0; d < diffDays && idx < total; d++) {
+        const count = base + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder--;
+        if (count === 0) continue;
+
+        const slice = items.slice(idx, idx + count);
+        idx += count;
+
+        const dayDate = new Date(today.getTime() + (d + 1) * 86400000);
+        const dateLabel = dayDate.toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+
+        dayCards.push(`
+          <div class="section-box" style="margin-bottom:12px; background: var(--bg-page);">
+            <div class="section-head" style="margin-bottom:10px; font-size:0.88rem;">
+              <span>${t('planDayPrefix')} ${d + 1} — ${escapeHtml(dateLabel)}</span>
+              <span class="badge prio-normal mono-num">${slice.length}</span>
+            </div>
+            ${slice.map(it => {
+              if (it.kind === 'course') {
+                return `
+                  <div class="check-item">
+                    <label>
+                      <input type="checkbox" onchange="completePlanCourseItem('${it.courseId}','${it.sectionKey}','${it.itemId}')" />
+                      <span><strong>${escapeHtml(it.courseCode)}</strong> (${escapeHtml(it.sectionLabel)}): ${escapeHtml(it.text)}</span>
+                    </label>
+                  </div>
+                `;
+              }
+              return `
+                <div class="check-item">
+                  <label>
+                    <input type="checkbox" onchange="completePlanTask('${it.taskId}')" />
+                    <span><span class="badge prio-important">${t('planTaskTag')}</span> ${it.courseCode ? `<strong>${escapeHtml(it.courseCode)}</strong>: ` : ''}${escapeHtml(it.text)}</span>
+                  </label>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `);
+      }
+
+      out.innerHTML = dayCards.join('');
+    }
+
+    function completePlanCourseItem(courseId, sectionKey, itemId) {
+      toggleCourseItem(courseId, sectionKey, itemId);
+      renderPlanner();
+    }
+
+    function completePlanTask(taskId) {
+      toggleTaskDone(taskId);
+      renderPlanner();
+    }
+
+    document.getElementById('plannerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.planner = {
+        scope: document.getElementById('planScope').value || 'all',
+        endDate: document.getElementById('planEndDate').value,
+        includeTasks: document.getElementById('planIncludeTasks').checked
+      };
+      saveState();
+      renderPlanner();
+    });
+
+        /* GPA */
     document.getElementById('gpaForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('gpaSubName').value.trim();
       const credits = parseFloat(document.getElementById('gpaCredits').value);
       const mark = parseFloat(document.getElementById('gpaMark').value);
       if (!name || isNaN(credits) || isNaN(mark)) return;
-      state.gpaItems.push({ id: crypto.randomUUID(), name, credits, mark });
+      state.gpaItems.push({id: crypto.randomUUID(), name, credits, mark});
       e.target.reset();
       document.getElementById('gpaCredits').value = '3';
       saveState();
@@ -1993,7 +2410,7 @@
 
     /* Export / Import / Clear */
     document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2014,7 +2431,12 @@
         const data = JSON.parse(text);
         state = {
           ...structuredClone(defaultState),
-          ...data
+          ...data,
+          stopwatch: {
+            startedAt: typeof data.stopwatch?.startedAt === 'number' ? data.stopwatch.startedAt : null,
+            accumulatedSeconds: Number(data.stopwatch?.accumulatedSeconds) || 0,
+            running: Boolean(data.stopwatch?.running)
+          }
         };
         saveState();
         renderAll();
@@ -2033,6 +2455,7 @@
         lang: keepLang,
         theme: keepTheme
       };
+      clearInterval(timerInterval);
       saveState();
       renderAll();
     });
@@ -2049,4 +2472,5 @@
     renderAll();
   </script>
 </body>
+
 </html>

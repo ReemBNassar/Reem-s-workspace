@@ -91,9 +91,75 @@
     }
 
     .app-shell {
-      max-width: 1320px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 20px 22px 36px;
+    }
+
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .side-daily-panel {
+      position: sticky;
+      top: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .side-item {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .side-item.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    .side-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .side-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .active-now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
     }
 
     /* Header */
@@ -772,6 +838,8 @@
       <button class="nav-tab" data-tab="analytics" id="tabAnalytics">الإحصائيات والمعدل والدعم</button>
     </nav>
 
+    <div class="workspace-layout">
+      <main>
     <!-- TAB 1: OVERVIEW & COUNTDOWNS -->
     <section class="tab-panel active" id="panel-overview">
       <div class="kpi-grid">
@@ -1098,6 +1166,21 @@
       </div>
     </section>
 
+      </main>
+
+      <!-- Side Daily Schedule Panel -->
+      <aside class="side-daily-panel" id="sideDailyPanel">
+        <div class="card-header" style="margin-bottom: 12px;">
+          <h3 class="card-title" id="sideDailyTitle" style="font-size: 0.98rem;">📌 جدولي اليوم</h3>
+          <span class="badge prio-normal mono-num" id="sideDailyCount">0</span>
+        </div>
+        <p class="greeting-sub" id="sideDailySub" style="font-size: 0.78rem; margin-bottom: 12px;">
+          اختاري المهمة التي تعملين عليها الآن، ثم اضغطي «دن» عند الانتهاء.
+        </p>
+        <div id="sideDailyList"></div>
+      </aside>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
       <div class="signature">eng.Reem Bassam Nassar</div>
@@ -1126,7 +1209,8 @@
         scope: 'all',
         endDate: '',
         includeTasks: true
-      }
+      },
+      activeFocusItemKey: null
     };
 
     let state = loadState();
@@ -1244,6 +1328,12 @@
         planDayPrefix: 'اليوم',
         planItemUnit: 'بند/يوم',
         planTaskTag: 'مهمة',
+        sideDailyTitle: '📌 جدولي اليوم',
+        sideDailySub: 'اختاري المهمة التي تعملين عليها الآن، ثم اضغطي «دن» عند الانتهاء.',
+        sideDailyEmpty: 'لا توجد مهام مجدولة لليوم حالياً — أضيفي خطة أو مهاماً جديدة.',
+        sideDoNowBtn: 'أعملها الآن',
+        sideDoingNowBadge: 'شغالة عليها الآن',
+        sideDoneBtn: '✓ دن',
         confirmClearAll: 'هل أنتِ متأكدة من مسح جميع بياناتكِ والبدء من الصفر؟',
         strategies: [
           {
@@ -1371,6 +1461,12 @@
         planDayPrefix: 'Day',
         planItemUnit: 'items/day',
         planTaskTag: 'Task',
+        sideDailyTitle: '📌 Today’s Schedule',
+        sideDailySub: 'Pick what you’re working on now, then hit Done when finished.',
+        sideDailyEmpty: 'No items scheduled for today — generate a plan or add tasks.',
+        sideDoNowBtn: 'Work on it',
+        sideDoingNowBadge: 'Active now',
+        sideDoneBtn: '✓ Done',
         confirmClearAll: 'Are you sure you want to delete all data and start fresh from zero?',
         strategies: [
           {
@@ -1416,7 +1512,8 @@
             scope: parsed.planner?.scope || 'all',
             endDate: typeof parsed.planner?.endDate === 'string' ? parsed.planner.endDate : '',
             includeTasks: parsed.planner?.includeTasks !== false
-          }
+          },
+          activeFocusItemKey: typeof parsed.activeFocusItemKey === 'string' ? parsed.activeFocusItemKey : null
         };
       } catch {
         return structuredClone(defaultState);
@@ -1482,6 +1579,8 @@
         planDailyLabel: 'planDailyLabel',
         planLoadLabel: 'planLoadLabel',
         planScheduleTitle: 'planScheduleTitle',
+        sideDailyTitle: 'sideDailyTitle',
+        sideDailySub: 'sideDailySub',
         kpiCoursesLabel: 'kpiCoursesLabel',
         kpiProgressLabel: 'kpiProgressLabel',
         kpiTasksLabel: 'kpiTasksLabel',
@@ -1578,6 +1677,7 @@
       renderTasksAndKanban();
       renderAnalytics();
       renderPlanner();
+      renderSideDailyPanel();
       document.getElementById('scratchpadInput').value = state.scratchpad || '';
       updateTimerDisplay();
       startStopwatchLoop();
@@ -2047,6 +2147,7 @@
       renderCourses();
       renderKPIs();
       renderAnalytics();
+      renderSideDailyPanel();
     }
 
     function toggleCourseItem(courseId, sectionKey, itemId) {
@@ -2059,6 +2160,7 @@
       renderCourses();
       renderKPIs();
       renderAnalytics();
+      renderSideDailyPanel();
     }
 
     function deleteCourseItem(courseId, sectionKey, itemId) {
@@ -2069,6 +2171,7 @@
       renderCourses();
       renderKPIs();
       renderAnalytics();
+      renderSideDailyPanel();
     }
 
     document.getElementById('taskForm').addEventListener('submit', e => {
@@ -2087,6 +2190,7 @@
       saveState();
       renderTasksAndKanban();
       renderKPIs();
+      renderSideDailyPanel();
     });
 
     document.getElementById('prioFilter').addEventListener('change', renderTasksAndKanban);
@@ -2098,6 +2202,7 @@
       saveState();
       renderTasksAndKanban();
       renderKPIs();
+      renderSideDailyPanel();
     }
 
     function changeTaskStatus(id, status) {
@@ -2107,6 +2212,7 @@
       saveState();
       renderTasksAndKanban();
       renderKPIs();
+      renderSideDailyPanel();
     }
 
     function deleteTask(id) {
@@ -2114,6 +2220,7 @@
       saveState();
       renderTasksAndKanban();
       renderKPIs();
+      renderSideDailyPanel();
     }
 
     /* Stopwatch Timer (Persistent Count-Up HH:MM:SS) */
@@ -2387,6 +2494,107 @@
       saveState();
       renderPlanner();
     });
+
+        /* Side Daily Schedule Panel */
+    function getTodaySideItems() {
+      const planner = state.planner || { scope: 'all', endDate: '', includeTasks: true };
+      const allPending = getPendingPlanItems(planner.scope || 'all', planner.includeTasks !== false);
+
+      if (planner.endDate) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const end = new Date(planner.endDate + 'T00:00:00');
+        const diffDays = Math.round((end.getTime() - today.getTime()) / 86400000);
+        if (!isNaN(diffDays) && diffDays >= 1 && allPending.length) {
+          const base = Math.floor(allPending.length / diffDays);
+          const rem = allPending.length % diffDays;
+          const todayCount = Math.max(1, base + (rem > 0 ? 1 : 0));
+          return allPending.slice(0, todayCount);
+        }
+      }
+
+      // Fallback: show up to 8 pending tasks/items
+      return allPending.slice(0, 8);
+    }
+
+    function getSideItemKey(it) {
+      return it.kind === 'course' ? `c:${it.courseId}:${it.sectionKey}:${it.itemId}` : `t:${it.taskId}`;
+    }
+
+    function renderSideDailyPanel() {
+      const listEl = document.getElementById('sideDailyList');
+      const countEl = document.getElementById('sideDailyCount');
+      if (!listEl || !countEl) return;
+
+      const items = getTodaySideItems();
+      countEl.textContent = items.length;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:18px 10px; font-size:0.82rem;">${t('sideDailyEmpty')}</div>`;
+        return;
+      }
+
+      // Put the active item first
+      const sorted = [...items].sort((a, b) => {
+        const aAct = getSideItemKey(a) === state.activeFocusItemKey ? -1 : 0;
+        const bAct = getSideItemKey(b) === state.activeFocusItemKey ? -1 : 0;
+        return aAct - bAct;
+      });
+
+      listEl.innerHTML = sorted.map(it => {
+        const key = getSideItemKey(it);
+        const isActive = state.activeFocusItemKey === key;
+        const label = it.kind === 'course'
+          ? `<strong>${escapeHtml(it.courseCode)}</strong> — ${escapeHtml(it.text)}`
+          : `${it.courseCode ? `<strong>${escapeHtml(it.courseCode)}</strong>: ` : ''}${escapeHtml(it.text)}`;
+
+        const doneAction = it.kind === 'course'
+          ? `completeSideCourseItem('${it.courseId}','${it.sectionKey}','${it.itemId}','${key}')`
+          : `completeSideTask('${it.taskId}','${key}')`;
+
+        return `
+          <div class="side-item ${isActive ? 'is-active' : ''}">
+            <div class="side-item-top">
+              <div>
+                ${isActive ? `<div style="margin-bottom:4px;"><span class="active-now-pill">● ${t('sideDoingNowBadge')}</span></div>` : ''}
+                <div>${label}</div>
+                <div class="course-meta" style="font-size:0.74rem;">
+                  ${it.kind === 'course' ? escapeHtml(it.sectionLabel) : t('planTaskTag')}
+                </div>
+              </div>
+            </div>
+            <div class="side-item-actions">
+              <button type="button" class="btn btn-sm ${isActive ? 'btn-primary' : ''}" onclick="setActiveSideItem('${key}')">
+                ${t('sideDoNowBtn')}
+              </button>
+              <button type="button" class="btn btn-sm btn-success" onclick="${doneAction}">
+                ${t('sideDoneBtn')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveSideItem(key) {
+      state.activeFocusItemKey = state.activeFocusItemKey === key ? null : key;
+      saveState();
+      renderSideDailyPanel();
+    }
+
+    function completeSideCourseItem(courseId, sectionKey, itemId, key) {
+      if (state.activeFocusItemKey === key) state.activeFocusItemKey = null;
+      toggleCourseItem(courseId, sectionKey, itemId);
+      renderPlanner();
+      renderSideDailyPanel();
+    }
+
+    function completeSideTask(taskId, key) {
+      if (state.activeFocusItemKey === key) state.activeFocusItemKey = null;
+      toggleTaskDone(taskId);
+      renderPlanner();
+      renderSideDailyPanel();
+    }
 
         /* GPA */
     document.getElementById('gpaForm').addEventListener('submit', e => {

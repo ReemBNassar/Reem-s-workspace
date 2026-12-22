@@ -1174,12 +1174,30 @@
           <h3 class="card-title" id="sideDailyTitle" style="font-size: 0.98rem;">📌 جدولي اليوم</h3>
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="badge prio-normal mono-num" id="sideDailyCount">0</span>
-            <button type="button" class="btn btn-sm" id="sideRefreshBtn" onclick="refreshDailySnapshot()" title="تحديث لليوم">↺</button>
+            <button type="button" class="btn btn-sm" id="sideClearDoneBtn" onclick="clearDoneDailyItems()" title="مسح المكتمل" style="font-size:0.72rem; padding:3px 7px;">مسح المكتمل</button>
           </div>
         </div>
-        <p class="greeting-sub" id="sideDailySub" style="font-size: 0.78rem; margin-bottom: 12px;">
-          اختاري المهمة التي تعملين عليها الآن، ثم اضغطي «دن» عند الانتهاء.
+        <p class="greeting-sub" id="sideDailySub" style="font-size: 0.78rem; margin-bottom: 10px;">
+          اختاري المهمة وحددي ساعاتها، ثم اضغطي «بدء المؤقت» لتبدأ المحاضرة.
         </p>
+
+        <form id="sideAddForm" style="border:1px solid var(--border); background:var(--bg-page); border-radius:var(--radius-sm); padding:10px; margin-bottom:12px; display:flex; flex-direction:column; gap:8px;">
+          <div class="field" style="gap:3px;">
+            <label id="sidePickLabel" style="font-size:0.74rem;">اختاري من المساقات أو المهام</label>
+            <select class="select" id="sideItemPicker" style="padding:7px 9px; font-size:0.8rem;"></select>
+          </div>
+          <div class="field" id="sideCustomWrap" style="gap:3px;">
+            <input type="text" class="input" id="sideCustomTitle" style="padding:7px 9px; font-size:0.8rem;" placeholder="اكتبي اسم المهمة أو المحاضرة..." />
+          </div>
+          <div style="display:flex; gap:8px; align-items:flex-end;">
+            <div class="field" style="gap:3px; flex:1;">
+              <label id="sideHoursLabel" style="font-size:0.74rem;">المدة المقدرة (ساعات)</label>
+              <input type="number" class="input mono-num" id="sideEstHours" min="0.25" max="16" step="0.25" value="1" required style="padding:7px 9px; font-size:0.8rem;" />
+            </div>
+            <button type="submit" class="btn btn-sm btn-primary" id="sideAddBtn" style="padding:8px 10px;">+ إضافة لليوم</button>
+          </div>
+        </form>
+
         <div id="sideDailyList"></div>
       </aside>
     </div>
@@ -1214,8 +1232,7 @@
         includeTasks: true
       },
       activeFocusItemKey: null,
-      dailySnapshotDate: null,
-      dailySnapshotKeys: []
+      customDailyItems: []
     };
 
     let state = loadState();
@@ -1335,12 +1352,20 @@
         planTaskTag: 'مهمة',
         sideDailyTitle: '📌 جدولي اليوم',
         sideDailySub: 'اختاري المهمة التي تعملين عليها الآن، ثم اضغطي «دن» عند الانتهاء.',
-        sideDailyEmpty: 'لا توجد مهام مجدولة لليوم حالياً — أضيفي خطة أو مهاماً جديدة.',
-        sideDoNowBtn: 'أعملها الآن',
-        sideDoingNowBadge: 'شغالة عليها الآن',
+        sideDailyEmpty: 'قائمة اليوم فارغة — اختاري من مساقاتكِ أو أضيفي مهمة وحددي ساعاتها.',
+        sideDoNowBtn: '▶ بدء المؤقت',
+        sideStopTimerBtn: '⏸ إيقاف المؤقت',
+        sideDoingNowBadge: 'المؤقت يعمل الآن',
         sideDoneBtn: '✓ دن',
-        sideRefreshBtn: '↺ تحديث اليوم',
         sideDoneTag: 'مكتمل اليوم',
+        sideAddHeading: 'إضافة إلى قائمة اليوم',
+        sidePickLabel: 'اختاري من المساقات أو المهام',
+        sideCustomOption: '— مهمة مخصصة —',
+        sideCustomPlaceholder: 'اكتبي اسم المهمة أو المحاضرة...',
+        sideHoursLabel: 'المدة المقدرة (ساعات)',
+        sideAddBtn: '+ إضافة لليوم',
+        sideClearDoneBtn: 'مسح المكتمل',
+        sideHoursUnit: 'س',
         confirmClearAll: 'هل أنتِ متأكدة من مسح جميع بياناتكِ والبدء من الصفر؟',
         strategies: [
           {
@@ -1470,12 +1495,20 @@
         planTaskTag: 'Task',
         sideDailyTitle: '📌 Today’s Schedule',
         sideDailySub: 'Pick what you’re working on now, then hit Done when finished.',
-        sideDailyEmpty: 'No items scheduled for today — generate a plan or add tasks.',
-        sideDoNowBtn: 'Work on it',
-        sideDoingNowBadge: 'Active now',
+        sideDailyEmpty: 'Today’s list is empty — pick from your courses or add a custom item with hours.',
+        sideDoNowBtn: '▶ Start Timer',
+        sideStopTimerBtn: '⏸ Pause Timer',
+        sideDoingNowBadge: 'Timer running',
         sideDoneBtn: '✓ Done',
-        sideRefreshBtn: '↺ Refresh Today',
         sideDoneTag: 'Done today',
+        sideAddHeading: 'Add to Today’s List',
+        sidePickLabel: 'Pick from courses or tasks',
+        sideCustomOption: '— Custom item —',
+        sideCustomPlaceholder: 'Lecture or task title...',
+        sideHoursLabel: 'Est. duration (hours)',
+        sideAddBtn: '+ Add to Today',
+        sideClearDoneBtn: 'Clear Done',
+        sideHoursUnit: 'h',
         confirmClearAll: 'Are you sure you want to delete all data and start fresh from zero?',
         strategies: [
           {
@@ -1523,8 +1556,7 @@
             includeTasks: parsed.planner?.includeTasks !== false
           },
           activeFocusItemKey: typeof parsed.activeFocusItemKey === 'string' ? parsed.activeFocusItemKey : null,
-          dailySnapshotDate: typeof parsed.dailySnapshotDate === 'string' ? parsed.dailySnapshotDate : null,
-          dailySnapshotKeys: Array.isArray(parsed.dailySnapshotKeys) ? parsed.dailySnapshotKeys : []
+          customDailyItems: Array.isArray(parsed.customDailyItems) ? parsed.customDailyItems : []
         };
       } catch {
         return structuredClone(defaultState);
@@ -1592,6 +1624,10 @@
         planScheduleTitle: 'planScheduleTitle',
         sideDailyTitle: 'sideDailyTitle',
         sideDailySub: 'sideDailySub',
+        sidePickLabel: 'sidePickLabel',
+        sideHoursLabel: 'sideHoursLabel',
+        sideAddBtn: 'sideAddBtn',
+        sideClearDoneBtn: 'sideClearDoneBtn',
         kpiCoursesLabel: 'kpiCoursesLabel',
         kpiProgressLabel: 'kpiProgressLabel',
         kpiTasksLabel: 'kpiTasksLabel',
@@ -2248,8 +2284,9 @@
       const hrs = Math.floor(total / 3600);
       const mins = Math.floor((total % 3600) / 60);
       const secs = total % 60;
-      document.getElementById('timerDisplay').textContent =
-        `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const formatted = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timerDisplay').textContent = formatted;
+      document.querySelectorAll('.side-live-timer').forEach(el => { el.textContent = formatted; });
     }
 
     function startStopwatchLoop() {
@@ -2502,168 +2539,195 @@
         endDate: document.getElementById('planEndDate').value,
         includeTasks: document.getElementById('planIncludeTasks').checked
       };
-      state.dailySnapshotDate = getLocalDateKey();
-      state.dailySnapshotKeys = buildTodaySnapshotKeys();
       saveState();
       renderPlanner();
       renderSideDailyPanel();
     });
 
-        /* Side Daily Schedule Panel (Snapshot-Locked to Today) */
-    function getLocalDateKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
+        /* Side Daily Schedule Panel (Manual Selection + Hours + Integrated Timer) */
+    function populateSideItemPicker() {
+      const picker = document.getElementById('sideItemPicker');
+      const customWrap = document.getElementById('sideCustomWrap');
+      const customInput = document.getElementById('sideCustomTitle');
+      if (!picker) return;
 
-    function getAllPlanItems(scope, includeTasks) {
-      const items = [];
-      const secLabels = {
-        lectures: t('secLectures'),
-        labs: t('secLabs'),
-        projects: t('secProjects'),
-        exams: t('secExams')
-      };
-      const targetCourses = scope === 'all'
-        ? state.courses
-        : state.courses.filter(c => c.id === scope);
+      if (customInput) customInput.placeholder = t('sideCustomPlaceholder');
 
-      for (const course of targetCourses) {
-        for (const sec of ['lectures', 'labs', 'projects', 'exams']) {
-          for (const it of (course[sec] || [])) {
-            items.push({
-              kind: 'course',
-              courseId: course.id,
-              courseCode: course.code,
-              sectionKey: sec,
-              sectionLabel: secLabels[sec],
-              itemId: it.id,
-              text: it.text,
-              done: Boolean(it.done)
-            });
-          }
-        }
+      const pending = getPendingPlanItems('all', true);
+      const prev = picker.value;
+
+      picker.innerHTML = `<option value="__custom__">${t('sideCustomOption')}</option>` +
+        pending.map(it => {
+          const val = it.kind === 'course'
+            ? `c:${it.courseId}:${it.sectionKey}:${it.itemId}`
+            : `t:${it.taskId}`;
+          const label = it.kind === 'course'
+            ? `${it.courseCode} (${it.sectionLabel}): ${it.text}`
+            : `${t('planTaskTag')}${it.courseCode ? ` [${it.courseCode}]` : ''}: ${it.text}`;
+          return `<option value="${val}">${escapeHtml(label)}</option>`;
+        }).join('');
+
+      if (prev && [...picker.options].some(o => o.value === prev)) {
+        picker.value = prev;
       }
 
-      if (includeTasks) {
-        for (const tk of state.tasks) {
-          if (scope === 'all' || tk.courseId === scope) {
-            items.push({
-              kind: 'task',
-              taskId: tk.id,
-              courseCode: tk.courseId ? (state.courses.find(c => c.id === tk.courseId)?.code || '') : '',
-              text: tk.title,
-              done: tk.status === 'done'
-            });
-          }
-        }
-      }
-      return items;
-    }
-
-    function getSideItemKey(it) {
-      return it.kind === 'course' ? `c:${it.courseId}:${it.sectionKey}:${it.itemId}` : `t:${it.taskId}`;
-    }
-
-    function buildTodaySnapshotKeys() {
-      const planner = state.planner || { scope: 'all', endDate: '', includeTasks: true };
-      const allPending = getPendingPlanItems(planner.scope || 'all', planner.includeTasks !== false);
-
-      if (planner.endDate) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const end = new Date(planner.endDate + 'T00:00:00');
-        const diffDays = Math.round((end.getTime() - today.getTime()) / 86400000);
-        if (!isNaN(diffDays) && diffDays >= 1 && allPending.length) {
-          const base = Math.floor(allPending.length / diffDays);
-          const rem = allPending.length % diffDays;
-          const todayCount = Math.max(1, base + (rem > 0 ? 1 : 0));
-          return allPending.slice(0, todayCount).map(getSideItemKey);
-        }
-      }
-      return allPending.slice(0, 8).map(getSideItemKey);
-    }
-
-    function ensureDailySnapshot() {
-      const todayKey = getLocalDateKey();
-      const hasValidKeys = Array.isArray(state.dailySnapshotKeys) && state.dailySnapshotKeys.length > 0;
-      if (state.dailySnapshotDate !== todayKey || !hasValidKeys) {
-        state.dailySnapshotDate = todayKey;
-        state.dailySnapshotKeys = buildTodaySnapshotKeys();
-        saveState();
+      if (customWrap) {
+        customWrap.style.display = picker.value === '__custom__' ? 'flex' : 'none';
       }
     }
 
-    function refreshDailySnapshot() {
-      state.dailySnapshotDate = getLocalDateKey();
-      state.dailySnapshotKeys = buildTodaySnapshotKeys();
+    document.getElementById('sideItemPicker')?.addEventListener('change', e => {
+      const customWrap = document.getElementById('sideCustomWrap');
+      if (customWrap) {
+        customWrap.style.display = e.target.value === '__custom__' ? 'flex' : 'none';
+      }
+    });
+
+    document.getElementById('sideAddForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const picker = document.getElementById('sideItemPicker');
+      const hours = parseFloat(document.getElementById('sideEstHours').value) || 1;
+      const val = picker.value;
+
+      let item = null;
+      if (val === '__custom__') {
+        const title = document.getElementById('sideCustomTitle').value.trim();
+        if (!title) return;
+        item = {
+          id: crypto.randomUUID(),
+          kind: 'custom',
+          refKey: null,
+          courseId: '',
+          courseCode: '',
+          sectionLabel: t('planTaskTag'),
+          title,
+          estHours: hours,
+          done: false
+        };
+        document.getElementById('sideCustomTitle').value = '';
+      } else if (val.startsWith('c:')) {
+        const [, courseId, sectionKey, itemId] = val.split(':');
+        const course = state.courses.find(c => c.id === courseId);
+        const target = course?.[sectionKey]?.find(i => i.id === itemId);
+        if (!course || !target) return;
+        const secLabels = {
+          lectures: t('secLectures'),
+          labs: t('secLabs'),
+          projects: t('secProjects'),
+          exams: t('secExams')
+        };
+        item = {
+          id: crypto.randomUUID(),
+          kind: 'course',
+          refKey: val,
+          courseId,
+          sectionKey,
+          itemId,
+          courseCode: course.code,
+          sectionLabel: secLabels[sectionKey] || sectionKey,
+          title: target.text,
+          estHours: hours,
+          done: Boolean(target.done)
+        };
+      } else if (val.startsWith('t:')) {
+        const taskId = val.slice(2);
+        const task = state.tasks.find(tk => tk.id === taskId);
+        if (!task) return;
+        item = {
+          id: crypto.randomUUID(),
+          kind: 'task',
+          refKey: val,
+          courseId: task.courseId || '',
+          taskId,
+          courseCode: task.courseId ? (state.courses.find(c => c.id === task.courseId)?.code || '') : '',
+          sectionLabel: t('planTaskTag'),
+          title: task.title,
+          estHours: hours,
+          done: task.status === 'done'
+        };
+      }
+
+      if (!item) return;
+      state.customDailyItems = state.customDailyItems || [];
+      state.customDailyItems.push(item);
+      document.getElementById('sideEstHours').value = '1';
       saveState();
       renderSideDailyPanel();
+    });
+
+    function syncCustomDailyStatuses() {
+      if (!Array.isArray(state.customDailyItems)) return;
+      for (const it of state.customDailyItems) {
+        if (it.kind === 'course') {
+          const course = state.courses.find(c => c.id === it.courseId);
+          const target = course?.[it.sectionKey]?.find(x => x.id === it.itemId);
+          if (target) it.done = Boolean(target.done);
+        } else if (it.kind === 'task') {
+          const task = state.tasks.find(tk => tk.id === it.taskId);
+          if (task) it.done = task.status === 'done';
+        }
+      }
+    }
+
+    function formatShortElapsed(totalSecs) {
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function renderSideDailyPanel() {
+      populateSideItemPicker();
+      syncCustomDailyStatuses();
+
       const listEl = document.getElementById('sideDailyList');
       const countEl = document.getElementById('sideDailyCount');
-      const refreshBtn = document.getElementById('sideRefreshBtn');
       if (!listEl || !countEl) return;
 
-      if (refreshBtn) refreshBtn.title = t('sideRefreshBtn');
+      const items = state.customDailyItems || [];
+      const rem = items.filter(i => !i.done).length;
+      countEl.textContent = `${rem}/${items.length}`;
 
-      ensureDailySnapshot();
-
-      const planner = state.planner || { scope: 'all', endDate: '', includeTasks: true };
-      const allMap = new Map(
-        getAllPlanItems(planner.scope || 'all', planner.includeTasks !== false).map(it => [getSideItemKey(it), it])
-      );
-
-      const todayItems = (state.dailySnapshotKeys || [])
-        .map(k => allMap.get(k))
-        .filter(Boolean);
-
-      const remainingCount = todayItems.filter(it => !it.done).length;
-      countEl.textContent = `${remainingCount}/${todayItems.length}`;
-
-      if (!todayItems.length) {
+      if (!items.length) {
         listEl.innerHTML = `<div class="empty-state" style="padding:18px 10px; font-size:0.82rem;">${t('sideDailyEmpty')}</div>`;
         return;
       }
 
-      // Active item first, completed items stay in today's list
-      const sorted = [...todayItems].sort((a, b) => {
-        const aAct = getSideItemKey(a) === state.activeFocusItemKey ? -1 : 0;
-        const bAct = getSideItemKey(b) === state.activeFocusItemKey ? -1 : 0;
+      const sorted = [...items].sort((a, b) => {
+        const aAct = a.id === state.activeFocusItemKey ? -1 : 0;
+        const bAct = b.id === state.activeFocusItemKey ? -1 : 0;
         if (aAct !== bAct) return aAct - bAct;
         return Number(a.done) - Number(b.done);
       });
 
-      listEl.innerHTML = sorted.map(it => {
-        const key = getSideItemKey(it);
-        const isActive = !it.done && state.activeFocusItemKey === key;
-        const label = it.kind === 'course'
-          ? `<strong>${escapeHtml(it.courseCode)}</strong> — ${escapeHtml(it.text)}`
-          : `${it.courseCode ? `<strong>${escapeHtml(it.courseCode)}</strong>: ` : ''}${escapeHtml(it.text)}`;
+      const liveTimer = formatShortElapsed(getElapsedSeconds());
 
-        const doneAction = it.kind === 'course'
-          ? `completeSideCourseItem('${it.courseId}','${it.sectionKey}','${it.itemId}','${key}')`
-          : `completeSideTask('${it.taskId}','${key}')`;
+      listEl.innerHTML = sorted.map(it => {
+        const isActive = !it.done && state.activeFocusItemKey === it.id;
+        const isRunning = isActive && state.stopwatch?.running;
+        const label = it.courseCode
+          ? `<strong>${escapeHtml(it.courseCode)}</strong> — ${escapeHtml(it.title)}`
+          : escapeHtml(it.title);
 
         return `
-          <div class="side-item ${isActive ? 'is-active' : ''}" style="${it.done ? 'opacity:0.72;' : ''}">
+          <div class="side-item ${isActive ? 'is-active' : ''}" style="${it.done ? 'opacity:0.7;' : ''}">
             <div class="side-item-top">
-              <div>
-                ${isActive ? `<div style="margin-bottom:4px;"><span class="active-now-pill">● ${t('sideDoingNowBadge')}</span></div>` : ''}
+              <div style="flex:1;">
+                ${isActive ? `<div style="margin-bottom:4px; display:flex; align-items:center; justify-content:space-between; gap:6px;"><span class="active-now-pill">● ${t('sideDoingNowBadge')}</span><span class="mono-num side-live-timer" dir="ltr" style="font-size:0.78rem; font-weight:700; color:var(--accent);">${liveTimer}</span></div>` : ''}
                 ${it.done ? `<div style="margin-bottom:4px;"><span class="badge" style="background:var(--success-bg); color:var(--success);">${t('sideDoneTag')}</span></div>` : ''}
                 <div class="${it.done ? 'done-text' : ''}">${label}</div>
-                <div class="course-meta" style="font-size:0.74rem;">
-                  ${it.kind === 'course' ? escapeHtml(it.sectionLabel) : t('planTaskTag')}
+                <div class="course-meta" style="font-size:0.74rem; margin-top:2px;">
+                  ${escapeHtml(it.sectionLabel || '')} • <span class="mono-num">${it.estHours} ${t('sideHoursUnit')}</span>
                 </div>
               </div>
+              <button type="button" class="icon-btn" onclick="removeDailyItem('${it.id}')" title="${t('deleteBtn')}">✕</button>
             </div>
             ${it.done ? '' : `
               <div class="side-item-actions">
-                <button type="button" class="btn btn-sm ${isActive ? 'btn-primary' : ''}" onclick="setActiveSideItem('${key}')">
-                  ${t('sideDoNowBtn')}
+                <button type="button" class="btn btn-sm ${isRunning ? 'btn-primary' : ''}" onclick="toggleDailyItemTimer('${it.id}')">
+                  ${isRunning ? t('sideStopTimerBtn') : t('sideDoNowBtn')}
                 </button>
-                <button type="button" class="btn btn-sm btn-success" onclick="${doneAction}">
+                <button type="button" class="btn btn-sm btn-success" onclick="completeDailyItem('${it.id}')">
                   ${t('sideDoneBtn')}
                 </button>
               </div>
@@ -2673,23 +2737,91 @@
       }).join('');
     }
 
-    function setActiveSideItem(key) {
-      state.activeFocusItemKey = state.activeFocusItemKey === key ? null : key;
+    function toggleDailyItemTimer(dailyId) {
+      const item = (state.customDailyItems || []).find(i => i.id === dailyId);
+      if (!item || item.done) return;
+
+      const isSame = state.activeFocusItemKey === dailyId;
+
+      if (isSame && state.stopwatch.running) {
+        // Pause timer
+        state.stopwatch.accumulatedSeconds = getElapsedSeconds();
+        state.stopwatch.startedAt = null;
+        state.stopwatch.running = false;
+        clearInterval(timerInterval);
+      } else {
+        // Link course selector if available
+        const focusSel = document.getElementById('focusCourseSelect');
+        if (focusSel && item.courseId) {
+          focusSel.value = item.courseId;
+        }
+        if (!isSame) {
+          // Reset timer when switching to a different lecture/task
+          clearInterval(timerInterval);
+          state.stopwatch = { startedAt: Date.now(), accumulatedSeconds: 0, running: true };
+          state.activeFocusItemKey = dailyId;
+        } else {
+          // Resume same item
+          state.stopwatch.startedAt = Date.now();
+          state.stopwatch.running = true;
+        }
+        startStopwatchLoop();
+      }
+
+      saveState();
+      updateTimerDisplay();
+      renderSideDailyPanel();
+    }
+
+    function completeDailyItem(dailyId) {
+      const item = (state.customDailyItems || []).find(i => i.id === dailyId);
+      if (!item) return;
+
+      // If this item's timer is active and >= 1 min, auto-save session
+      if (state.activeFocusItemKey === dailyId) {
+        const secs = getElapsedSeconds();
+        const mins = Math.round(secs / 60);
+        clearInterval(timerInterval);
+        if (mins >= 1) {
+          state.sessions.push({
+            id: crypto.randomUUID(),
+            courseId: item.courseId || document.getElementById('focusCourseSelect')?.value || '',
+            minutes: mins,
+            at: new Date().toISOString()
+          });
+        }
+        state.stopwatch = { startedAt: null, accumulatedSeconds: 0, running: false };
+        state.activeFocusItemKey = null;
+      }
+
+      item.done = true;
+
+      if (item.kind === 'course') {
+        const course = state.courses.find(c => c.id === item.courseId);
+        const target = course?.[item.sectionKey]?.find(x => x.id === item.itemId);
+        if (target) target.done = true;
+      } else if (item.kind === 'task') {
+        const task = state.tasks.find(tk => tk.id === item.taskId);
+        if (task) task.status = 'done';
+      }
+
+      saveState();
+      updateTimerDisplay();
+      renderAll();
+    }
+
+    function removeDailyItem(dailyId) {
+      if (state.activeFocusItemKey === dailyId) {
+        state.activeFocusItemKey = null;
+      }
+      state.customDailyItems = (state.customDailyItems || []).filter(i => i.id !== dailyId);
       saveState();
       renderSideDailyPanel();
     }
 
-    function completeSideCourseItem(courseId, sectionKey, itemId, key) {
-      if (state.activeFocusItemKey === key) state.activeFocusItemKey = null;
-      toggleCourseItem(courseId, sectionKey, itemId);
-      renderPlanner();
-      renderSideDailyPanel();
-    }
-
-    function completeSideTask(taskId, key) {
-      if (state.activeFocusItemKey === key) state.activeFocusItemKey = null;
-      toggleTaskDone(taskId);
-      renderPlanner();
+    function clearDoneDailyItems() {
+      state.customDailyItems = (state.customDailyItems || []).filter(i => !i.done);
+      saveState();
       renderSideDailyPanel();
     }
 
